@@ -23,6 +23,9 @@
  * questions.
  */
 
+// Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK jdk.charsets/sun/nio/cs/ext/EUC_CN.java.
+// Changes recorded on 2024-10-19, 2024-10-22, 2024-11-20, 2024-12-17.
+
 package com.fleeksoft.charset.cs.euc
 
 import com.fleeksoft.charset.Charset

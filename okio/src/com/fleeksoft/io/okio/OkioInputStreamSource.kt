@@ -1,3 +1,12 @@
+/*
+ * Copyright (C) 2014 Square, Inc.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+// Adapted by Fleek Soft from Okio (JvmOkio.kt).
+// Changes recorded on 2024-11-06.
+
 package com.fleeksoft.io.okio
 
 import com.fleeksoft.io.InputStream

@@ -27,7 +27,7 @@ product:
 
 description: Kotlin Multiplatform Charsets
 
-apply: [//common.module-template.yaml]
+apply: [//common.module-template.yaml, //openjdk.module-template.yaml]
 
 aliases:
   - jvmAndAndroid: [jvm, android]

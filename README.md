@@ -4,7 +4,7 @@ A Kotlin Multiplatform (KMP) port of Java’s IO classes, bringing familiar IO o
 
 
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.4.21-blue.svg?style=flat&logo=kotlin)](https://kotlinlang.org)
-![License](https://img.shields.io/badge/license-Apache--2.0-blue)
+[![Licenses](https://img.shields.io/badge/licenses-see%20LICENSE.md-blue)](LICENSE.md)
 [![Maven Central](https://img.shields.io/maven-central/v/com.fleeksoft.io/io.svg)](https://central.sonatype.com/artifact/com.fleeksoft.io/io)
 ---
 ## 🌐 Supported Platforms
@@ -200,7 +200,11 @@ verify the resulting files with the system Ruby.
 ruby scripts/verify-maven-local.rb
 ```
 
-`./publishToMaven.sh` also publishes to Maven Local by default. Six modules publish 23 platforms each. The Okio adapter
+`./publishToMaven.sh` also publishes to Maven Local by default. Use a checkout that preserves symbolic links
+so the license and notice files resolve to the project originals. The verification script checks the
+published POMs, source JARs and JVM and Android packages against those originals.
+
+Six modules publish 23 platforms each. The Okio adapter
 publishes 19 because it excludes the four Android Native architectures. Both Wasm/JS and Wasm/WASI
 are included. Set the release version in [common.module-template.yaml](common.module-template.yaml).
 
@@ -209,7 +213,14 @@ are included. Set the release version in [common.module-template.yaml](common.mo
 Contributions are welcome!
 Open an issue or submit a pull request to improve features, fix bugs, or enhance documentation.
 
-## 📄 License
+## 📄 Licenses
 
-Licensed under the Apache License 2.0.
-See [LICENSE](LICENSE.md) for full details.
+Independent Fleek Soft code and the Kotlin, kotlinx-io and Okio adaptations use Apache-2.0.
+The `charset`, `charset-ext`, `io`, `io-core` and `uri` libraries also include OpenJDK ports
+under GPLv2 only with the Classpath Exception. The Unicode character data in `io-core` uses
+Unicode License v3. The GPLv2-only OpenJDK tests and MIT-licensed jsoup tests are excluded
+from publications. See [LICENSE.md](LICENSE.md) for the terms and [NOTICE](NOTICE) for attribution.
+
+Each module ships license and notice files under `commonMain/` in its `-sources.jar` and under
+`META-INF/fleeksoft/<module>/` in its JVM JAR and the JAR inside its Android AAR.
+For Native, JS and Wasm, use the source JAR alongside the KLIB.

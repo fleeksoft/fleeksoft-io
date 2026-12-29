@@ -22,6 +22,9 @@
  * or visit www.oracle.com if you need additional information or have any
  * questions.
  */
+
+// Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK jdk.charsets/sun/nio/cs/ext/IBM420.java.
+// Changes recorded on 2024-10-18, 2024-10-19, 2024-10-22, 2024-11-20.
 package com.fleeksoft.charset.cs.ext
 
 import com.fleeksoft.charset.Charset

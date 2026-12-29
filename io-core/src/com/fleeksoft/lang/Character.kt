@@ -23,6 +23,9 @@
  * questions.
  */
 
+// Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK java.base/java/lang/Character.java.
+// Changes recorded on 2024-10-18, 2024-10-22, 2024-10-29, 2024-11-11, 2024-11-14.
+
 package com.fleeksoft.lang
 
 object Character {

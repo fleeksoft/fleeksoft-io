@@ -25,6 +25,9 @@ import kotlin.test.Test
  * or visit www.oracle.com if you need additional information or have any
  * questions.
  */
+
+// Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK test/jdk/java/io/StringReader/Skip.java.
+// Changes recorded on 2024-10-29.
 /* @test
  * @bug 4175312
  * @summary Test StringReader.skip with negative param

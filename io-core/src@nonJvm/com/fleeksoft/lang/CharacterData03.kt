@@ -23,6 +23,10 @@
  * questions.
  */
 
+// Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK java.base/java/lang/CharacterData03.java.
+// Changes recorded on 2024-11-14.
+// Unicode character data © 1991-2023 Unicode, Inc. See the Unicode License v3 in LICENSE.md.
+
 package com.fleeksoft.lang
 
 import com.fleeksoft.io.internal.assert

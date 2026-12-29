@@ -24,6 +24,10 @@ package com.fleeksoft.lang // This file was generated AUTOMATICALLY from a templ
  * questions.
  */
 
+// Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK java.base/java/lang/CharacterDataLatin1.java.
+// Changes recorded on 2024-11-14.
+// Unicode character data © 1991-2023 Unicode, Inc. See the Unicode License v3 in LICENSE.md.
+
 /** The CharacterData class encapsulates the large tables found in
  * Java.lang.Character.  */
 internal class CharacterDataLatin1 private constructor() : CharacterData() {

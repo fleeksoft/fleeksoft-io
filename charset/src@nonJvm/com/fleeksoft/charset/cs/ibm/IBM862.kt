@@ -23,6 +23,9 @@
  * questions.
  */
 
+// Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK java.base/sun/nio/cs/IBM862.java.
+// Changes recorded on 2024-10-18, 2024-10-22, 2024-11-20, 2024-12-17.
+
 package com.fleeksoft.charset.cs.ibm
 
 import com.fleeksoft.charset.Charset

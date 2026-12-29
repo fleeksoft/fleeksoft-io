@@ -1,0 +1,492 @@
+Fleek Soft IO
+https://github.com/fleeksoft/fleeksoft-io
+
+Copyright (c) 2024 Fleek Soft
+
+The io and io-core stream extensions include code adapted from the Kotlin
+standard library under Apache-2.0 (see LICENSE-APACHE.txt).
+https://github.com/JetBrains/kotlin
+Copyright 2010-2018 JetBrains s.r.o. and Kotlin Programming Language contributors.
+
+The kotlinx-io and okio adapters include Apache-2.0 code from JetBrains
+and Square. See kotlinx-io/NOTICE and okio/NOTICE for their notices.
+
+The io-core character tables include Unicode character data.
+Copyright © 1991-2023 Unicode, Inc. See the Unicode License v3 in LICENSE.md.
+
+The URI tests URIResolver.kt and UrlResolveTest.kt adapt jsoup code.
+Copyright (c) 2009-2024 Jonathan Hedley <https://jsoup.org/>
+See their source headers for the MIT license.
+
+OpenJDK
+https://github.com/openjdk/jdk
+
+Fleek Soft adapted portions of OpenJDK for Kotlin Multiplatform, including
+character sets, buffers, streams, readers, URI handling and tests. Changes
+include Kotlin translations, common declarations and platform implementations.
+
+The following notices group the files by their original Oracle copyright lines.
+A file that adapts several sources can appear more than once. Paths are relative
+to the project root. See LICENSE.md for the terms and the corresponding source
+files for the original headers. The list covers the repository, including the
+charset-ext-big module outside the current build and tests excluded from releases.
+Release sources and build scripts are available from the matching version
+tag at https://github.com/fleeksoft/fleeksoft-io/tags.
+
+Library sources (GPL-2.0-only WITH Classpath-exception-2.0)
+
+Copyright (c) 1994, 2022, Oracle and/or its affiliates. All rights reserved.
+  io-core/src/com/fleeksoft/io/FilterInputStream.kt
+  io-core/src/com/fleeksoft/io/OutputStream.kt
+  io-core/src@nonJvm/com/fleeksoft/io/FilterInputStream.nonJvm.kt
+  io-core/src@nonJvm/com/fleeksoft/io/OutputStream.nonJvm.kt
+
+Copyright (c) 1994, 2023, Oracle and/or its affiliates. All rights reserved.
+  io-core/src/com/fleeksoft/io/BufferedOutputStream.kt
+  io-core/src/com/fleeksoft/io/ByteArrayInputStream.kt
+  io-core/src/com/fleeksoft/io/FilterOutputStream.kt
+  io-core/src/com/fleeksoft/io/InputStream.kt
+  io-core/src@nonJvm/com/fleeksoft/io/BufferedOutputStream.nonJvm.kt
+  io-core/src@nonJvm/com/fleeksoft/io/ByteArrayInputStream.nonJvm.kt
+  io-core/src@nonJvm/com/fleeksoft/io/FilterOutputStream.nonJvm.kt
+  io-core/src@nonJvm/com/fleeksoft/io/InputStream.nonJvm.kt
+
+Copyright (c) 1994, 2024, Oracle and/or its affiliates. All rights reserved.
+  charset/src@nonJvm/com/fleeksoft/charset/internal/JLA.kt
+  io-core/src/com/fleeksoft/io/BufferedInputStream.kt
+  io-core/src/com/fleeksoft/io/ByteArrayOutputStream.kt
+  io-core/src@nonJvm/com/fleeksoft/io/BufferedInputStream.nonJvm.kt
+  io-core/src@nonJvm/com/fleeksoft/io/ByteArrayOutputStream.nonJvm.kt
+
+Copyright (c) 1996, 2021, Oracle and/or its affiliates. All rights reserved.
+  io-core/src/com/fleeksoft/io/FilterReader.kt
+  io-core/src@nonJvm/com/fleeksoft/io/FilterReader.nonJvm.kt
+
+Copyright (c) 1996, 2022, Oracle and/or its affiliates. All rights reserved.
+  io-core/src/com/fleeksoft/io/CharArrayReader.kt
+  io-core/src/com/fleeksoft/io/PushbackReader.kt
+  io-core/src@nonJvm/com/fleeksoft/io/CharArrayReader.nonJvm.kt
+  io-core/src@nonJvm/com/fleeksoft/io/PushbackReader.nonJvm.kt
+
+Copyright (c) 1996, 2023, Oracle and/or its affiliates. All rights reserved.
+  io-core/src/com/fleeksoft/io/BufferedReader.kt
+  io-core/src/com/fleeksoft/io/Reader.kt
+  io-core/src/com/fleeksoft/io/StringReader.kt
+  io-core/src@nonJvm/com/fleeksoft/io/BufferedReader.nonJvm.kt
+  io-core/src@nonJvm/com/fleeksoft/io/Reader.nonJvm.kt
+  io-core/src@nonJvm/com/fleeksoft/io/StringReader.nonJvm.kt
+  io/src/com/fleeksoft/io/InputStreamReader.kt
+  io/src@nonJvm/com/fleeksoft/io/InputStreamReader.nonJvm.kt
+
+Copyright (c) 2000, 2005, Oracle and/or its affiliates. All rights reserved.
+  charset/src@nonJvm/com/fleeksoft/charset/cs/utf/UTF_16.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/utf/UTF_16BE.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/utf/UTF_16LE.kt
+
+Copyright (c) 2000, 2010, Oracle and/or its affiliates. All rights reserved.
+  charset/src@nonJvm/com/fleeksoft/charset/cs/Surrogate.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/UnicodeEncoder.kt
+
+Copyright (c) 2000, 2019, Oracle and/or its affiliates. All rights reserved.
+  charset/src@nonJvm/com/fleeksoft/charset/cs/UnicodeDecoder.kt
+
+Copyright (c) 2000, 2021, Oracle and/or its affiliates. All rights reserved.
+  charset/src/com/fleeksoft/charset/spi/CharsetProvider.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/US_ASCII.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/iso/ISO_8859_1.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/utf/UTF_8.kt
+
+Copyright (c) 2000, 2022, Oracle and/or its affiliates. All rights reserved.
+  charset/src@nonJvm/com/fleeksoft/charset/internal/JLA.kt
+
+Copyright (c) 2000, 2023, Oracle and/or its affiliates. All rights reserved.
+  charset/src/com/fleeksoft/charset/Charset.kt
+  charset/src/com/fleeksoft/charset/CharsetDecoder.kt
+  charset/src/com/fleeksoft/charset/CharsetEncoder.kt
+  charset/src@nonJvm/com/fleeksoft/charset/Charset.nonJvm.kt
+  charset/src@nonJvm/com/fleeksoft/charset/CharsetDecoder.nonJvm.kt
+  charset/src@nonJvm/com/fleeksoft/charset/CharsetEncoder.nonJvm.kt
+  charset/src@nonJvm/com/fleeksoft/charset/internal/CharsetLookup.nonJvm.kt
+  io-core/src/com/fleeksoft/io/Buffer.kt
+  io-core/src/com/fleeksoft/io/ByteBuffer.kt
+  io-core/src/com/fleeksoft/io/CharBuffer.kt
+  io-core/src@nonJvm/com/fleeksoft/io/Buffer.nonJvm.kt
+  io-core/src@nonJvm/com/fleeksoft/io/ByteBuffer.nonJvm.kt
+  io-core/src@nonJvm/com/fleeksoft/io/CharBuffer.nonJvm.kt
+  io-core/src@nonJvm/com/fleeksoft/io/exception/Exceptions.noJvm.kt
+  uri/src/com/fleeksoft/net/URI.kt
+  uri/src@nonJvm/com/fleeksoft/net/URI.nonJvm.kt
+
+Copyright (c) 2000, 2024, Oracle and/or its affiliates. All rights reserved.
+  io-core/src@nonJvm/com/fleeksoft/io/HeapByteBuffer.kt
+  io-core/src@nonJvm/com/fleeksoft/io/HeapCharBuffer.kt
+
+Copyright (c) 2001, 2013, Oracle and/or its affiliates. All rights reserved.
+  charset/src/com/fleeksoft/charset/CodingErrorAction.kt
+  charset/src@nonJvm/com/fleeksoft/charset/CodingErrorAction.nonJvm.kt
+
+Copyright (c) 2001, 2019, Oracle and/or its affiliates. All rights reserved.
+  charset/src@nonJvm/com/fleeksoft/charset/cs/ThreadLocalCoders.kt
+
+Copyright (c) 2001, 2023, Oracle and/or its affiliates. All rights reserved.
+  charset/src/com/fleeksoft/charset/CoderResult.kt
+  charset/src@nonJvm/com/fleeksoft/charset/CoderResult.nonJvm.kt
+  io/src@nonJvm/com/fleeksoft/io/StreamDecoder.nonJvm.kt
+
+Copyright (c) 2002, 2015, Oracle and/or its affiliates. All rights reserved.
+  charset/src@nonJvm/com/fleeksoft/charset/cs/euc/EUC_JP_LINUX.kt
+
+Copyright (c) 2002, 2021, Oracle and/or its affiliates. All rights reserved.
+  charset-ext-big/src@nonJvm/com/fleeksoft/charset/cs/ext/ISO2022_CN_CNS.kt
+  charset-ext-big/src@nonJvm/com/fleeksoft/charset/cs/ext/ISO2022_CN_GB.kt
+  charset-ext-big/src@nonJvm/com/fleeksoft/charset/cs/ext/MS950_HKSCS_XP.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/Big5_HKSCS_2001.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM29626C.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/ISCII91.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/ISO2022.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/ISO2022_JP.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/ISO2022_KR.kt
+
+Copyright (c) 2002, 2023, Oracle and/or its affiliates. All rights reserved.
+  charset-ext-big/src@nonJvm/com/fleeksoft/charset/cs/ext/GB18030.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/euc/EUC_JP.kt
+  io-core/src/com/fleeksoft/lang/Character.kt
+  io-core/src@nonJvm/com/fleeksoft/lang/Character.nonJvm.kt
+  io-core/src@nonJvm/com/fleeksoft/lang/CharacterDataLatin1.kt
+
+Copyright (c) 2003, 2013, Oracle and/or its affiliates. All rights reserved.
+  io-core/src/com/fleeksoft/io/Closeable.kt
+
+Copyright (c) 2003, 2021, Oracle and/or its affiliates. All rights reserved.
+  charset-ext-big/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM33722.kt
+  charset-ext-big/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM964.kt
+  charset-ext-big/src@nonJvm/com/fleeksoft/charset/cs/ext/ISO2022_CN.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM943C.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM949C.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/SimpleEUCEncoder.kt
+
+Copyright (c) 2003, 2022, Oracle and/or its affiliates. All rights reserved.
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM942C.kt
+
+Copyright (c) 2003, 2023, Oracle and/or its affiliates. All rights reserved.
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/JISAutoDetect.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/euc/EUC_JP_Open.kt
+  io-core/src/com/fleeksoft/io/Readable.kt
+  io-core/src@nonJvm/com/fleeksoft/lang/CharacterData00.kt
+  io-core/src@nonJvm/com/fleeksoft/lang/CharacterData01.kt
+  io-core/src@nonJvm/com/fleeksoft/lang/CharacterData02.kt
+  io-core/src@nonJvm/com/fleeksoft/lang/CharacterData0E.kt
+  io-core/src@nonJvm/com/fleeksoft/lang/CharacterDataPrivateUse.kt
+  io-core/src@nonJvm/com/fleeksoft/lang/CharacterDataUndefined.kt
+
+Copyright (c) 2004, 2013, Oracle and/or its affiliates. All rights reserved.
+  io-core/src/com/fleeksoft/io/Flushable.kt
+  io-core/src@nonJvm/com/fleeksoft/io/Flushable.nonJvm.kt
+
+Copyright (c) 2004, 2023, Oracle and/or its affiliates. All rights reserved.
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/Big5_Solaris.kt
+
+Copyright (c) 2004, Oracle and/or its affiliates. All rights reserved.
+  charset/src@nonJvm/com/fleeksoft/charset/cs/DelegatableDecoder.kt
+
+Copyright (c) 2005, 2006, Oracle and/or its affiliates. All rights reserved.
+  charset/src@nonJvm/com/fleeksoft/charset/cs/utf/UTF_16LE_BOM.kt
+
+Copyright (c) 2005, 2010, Oracle and/or its affiliates. All rights reserved.
+  charset/src@nonJvm/com/fleeksoft/charset/cs/utf/UTF_32Coder.kt
+
+Copyright (c) 2005, 2012, Oracle and/or its affiliates. All rights reserved.
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/MS50221.kt
+
+Copyright (c) 2005, 2013, Oracle and/or its affiliates. All rights reserved.
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/ISO2022_JP_2.kt
+
+Copyright (c) 2005, 2021, Oracle and/or its affiliates. All rights reserved.
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/MS50220.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/MSISO2022JP.kt
+
+Copyright (c) 2005, 2023, Oracle and/or its affiliates. All rights reserved.
+  charset/src@nonJvm/com/fleeksoft/charset/cs/Unicode.kt
+
+Copyright (c) 2005, Oracle and/or its affiliates. All rights reserved.
+  charset/src@nonJvm/com/fleeksoft/charset/cs/utf/UTF_32.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/utf/UTF_32BE.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/utf/UTF_32BE_BOM.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/utf/UTF_32LE.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/utf/UTF_32LE_BOM.kt
+
+Copyright (c) 2006, 2021, Oracle and/or its affiliates. All rights reserved.
+  charset-ext-big/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM834.kt
+
+Copyright (c) 2006, 2023, Oracle and/or its affiliates. All rights reserved.
+  io-core/src@nonJvm/com/fleeksoft/lang/CharacterData.nonJvm.kt
+
+Copyright (c) 2008, 2021, Oracle and/or its affiliates. All rights reserved.
+  charset/src@nonJvm/com/fleeksoft/charset/cs/SingleByte.kt
+
+Copyright (c) 2008, 2023, Oracle and/or its affiliates. All rights reserved.
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM037.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM1006.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM1025.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM1026.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM1046.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM1047.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM1097.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM1098.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM1112.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM1122.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM1123.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM1124.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM1129.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM1140.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM1141.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM1142.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM1143.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM1144.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM1145.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM1146.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM1147.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM1148.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM1149.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM1166.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM273.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM277.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM278.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM280.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM284.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM285.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM290.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM297.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM420.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM424.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM500.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM833.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM838.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM856.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM860.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM861.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM863.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM864.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM865.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM868.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM869.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM870.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM871.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM875.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM918.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM921.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM922.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/ISO_8859_11.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/ISO_8859_3.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/ISO_8859_6.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/ISO_8859_8.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/MS1255.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/MS1256.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/MS1258.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/MS874.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/MacArabic.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/MacCentralEurope.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/MacCroatian.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/MacCyrillic.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/MacDingbat.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/MacGreek.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/MacHebrew.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/MacIceland.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/MacRoman.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/MacRomania.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/MacSymbol.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/MacThai.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/MacTurkish.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/MacUkraine.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/TIS_620.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/CharsetMapping.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/ibm/IBM437.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/ibm/IBM737.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/ibm/IBM775.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/ibm/IBM850.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/ibm/IBM852.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/ibm/IBM855.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/ibm/IBM857.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/ibm/IBM858.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/ibm/IBM862.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/ibm/IBM866.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/ibm/IBM874.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/iso/ISO_8859_13.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/iso/ISO_8859_15.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/iso/ISO_8859_16.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/iso/ISO_8859_2.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/iso/ISO_8859_4.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/iso/ISO_8859_5.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/iso/ISO_8859_7.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/iso/ISO_8859_9.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/jis/JIS_X_0201.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/ms/MS1250.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/ms/MS1251.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/ms/MS1252.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/ms/MS1253.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/ms/MS1254.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/ms/MS1257.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/other/KOI8_R.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/other/KOI8_U.kt
+
+Copyright (c) 2009, 2019, Oracle and/or its affiliates. All rights reserved.
+  charset/src@nonJvm/com/fleeksoft/charset/cs/ArrayDecoder.kt
+
+Copyright (c) 2009, 2021, Oracle and/or its affiliates. All rights reserved.
+  charset-ext-big/src@nonJvm/com/fleeksoft/charset/cs/ext/EUC_TW.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/DoubleByte.kt
+
+Copyright (c) 2009, 2023, Oracle and/or its affiliates. All rights reserved.
+  charset-ext-big/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM1364.kt
+  charset-ext-big/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM933.kt
+  charset-ext-big/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM937.kt
+  charset-ext-big/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM948.kt
+  charset-ext-big/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM950.kt
+  charset-ext-big/src@nonJvm/com/fleeksoft/charset/cs/ext/Johab.kt
+  charset-ext-big/src@nonJvm/com/fleeksoft/charset/cs/ext/MS936.kt
+  charset-ext-big/src@nonJvm/com/fleeksoft/charset/cs/ext/MS949.kt
+  charset-ext-big/src@nonJvm/com/fleeksoft/charset/cs/ext/MS950.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/Big5.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/GBK.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM1381.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM1383.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM300.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM930.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM935.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM939.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM942.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM943.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM949.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/IBM970.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/JIS_X_0208_MS5022X.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/JIS_X_0208_MS932.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/JIS_X_0212_MS5022X.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/MS932.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/PCK.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/SJIS.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/euc/EUC_CN.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/euc/EUC_KR.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/jis/JIS_X_0208.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/jis/JIS_X_0208_Solaris.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/jis/JIS_X_0212.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/jis/JIS_X_0212_Solaris.kt
+
+Copyright (c) 2009, Oracle and/or its affiliates. All rights reserved.
+  charset/src@nonJvm/com/fleeksoft/charset/cs/ArrayEncoder.kt
+
+Copyright (c) 2010, 2013, Oracle and/or its affiliates. All rights reserved.
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/HKSCS2001Mapping.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/HKSCSMapping.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/HKSCS_XPMapping.kt
+  charset/src@nonJvm/com/fleeksoft/charset/cs/HKSCS.kt
+
+Copyright (c) 2010, 2021, Oracle and/or its affiliates. All rights reserved.
+  charset-ext-big/src@nonJvm/com/fleeksoft/charset/cs/ext/MS950_HKSCS.kt
+  charset-ext/src@nonJvm/com/fleeksoft/charset/cs/ext/Big5_HKSCS.kt
+
+Copyright (c) 2010, 2022, Oracle and/or its affiliates. All rights reserved.
+  charset-ext-big/src@nonJvm/com/fleeksoft/charset/cs/ext/EUC_TWMapping.kt
+
+Copyright (c) 2011, 2021, Oracle and/or its affiliates. All rights reserved.
+  charset/src@nonJvm/com/fleeksoft/charset/cs/other/CESU_8.kt
+
+Copyright (c) 2015, 2024, Oracle and/or its affiliates. All rights reserved.
+  charset/src@nonJvm/com/fleeksoft/charset/internal/JLA.kt
+  io-core/src@nonJvm/com/fleeksoft/io/internal/ArraysSupport.nonJvm.kt
+
+Copyright (c) 2020, 2023, Oracle and/or its affiliates. All rights reserved.
+  io-core/src@nonJvm/com/fleeksoft/lang/CharacterData03.kt
+
+Test sources (GPL-2.0-only)
+
+Copyright (c) 1997, 2010, Oracle and/or its affiliates. All rights reserved.
+  kotlinx-io/test/com/fleeksoft/io/kotlinx/bufferedreader/BigMark.kt
+
+Copyright (c) 1997, 2018, Oracle and/or its affiliates. All rights reserved.
+  io/test/com/fleeksoft/io/inputstream/Skip.kt
+
+Copyright (c) 1997, Oracle and/or its affiliates. All rights reserved.
+  io/test/com/fleeksoft/io/bufferedreader/EOL.kt
+
+Copyright (c) 1998, 2006, Oracle and/or its affiliates. All rights reserved.
+  io/test/com/fleeksoft/io/bufferedinputstream/Fill.kt
+
+Copyright (c) 1998, 2010, Oracle and/or its affiliates. All rights reserved.
+  kotlinx-io/test/com/fleeksoft/io/kotlinx/inputstreamreader/GrowAfterEOF.kt
+
+Copyright (c) 1998, 2018, Oracle and/or its affiliates. All rights reserved.
+  kotlinx-io/test/com/fleeksoft/io/kotlinx/inputstream/ReadParamsInputStream.kt
+
+Copyright (c) 1998, 2021, Oracle and/or its affiliates. All rights reserved.
+  io/test/com/fleeksoft/io/reader/Skip.kt
+
+Copyright (c) 1998, Oracle and/or its affiliates. All rights reserved.
+  io/test/com/fleeksoft/io/bufferedinputstream/CloseStream.kt
+  io/test/com/fleeksoft/io/bufferedinputstream/CountUpdate.kt
+  io/test/com/fleeksoft/io/bufferedinputstream/ReadAfterClose.kt
+  io/test/com/fleeksoft/io/bufferedinputstream/SkipTest.kt
+  io/test/com/fleeksoft/io/bufferedreader/Fill.kt
+  io/test/com/fleeksoft/io/bufferedreader/MarkedFillAtEOF.kt
+  io/test/com/fleeksoft/io/bufferedreader/SkipNegative.kt
+  io/test/com/fleeksoft/io/chararrayreader/Constructor.kt
+  io/test/com/fleeksoft/io/reader/ReadParams.kt
+  io/test/com/fleeksoft/io/stringreader/ClosedReady.kt
+  io/test/com/fleeksoft/io/stringreader/NegativeMarkLimit.kt
+
+Copyright (c) 1999, Oracle and/or its affiliates. All rights reserved.
+  io/test/com/fleeksoft/io/bufferedreader/ReadLine.kt
+
+Copyright (c) 2000, 2022, Oracle and/or its affiliates. All rights reserved.
+  uri/test/com/fleeksoft/net/UriTestHelper.kt
+
+Copyright (c) 2000, Oracle and/or its affiliates. All rights reserved.
+  io/test/com/fleeksoft/io/bufferedreader/Ready.kt
+  io/test/com/fleeksoft/io/inputstreamreader/ReadOffset.kt
+
+Copyright (c) 2001, Oracle and/or its affiliates. All rights reserved.
+  io/test/com/fleeksoft/io/inputstreamreader/One.kt
+
+Copyright (c) 2003, Oracle and/or its affiliates. All rights reserved.
+  io/test/com/fleeksoft/io/stringreader/Skip.kt
+
+Copyright (c) 2004, Oracle and/or its affiliates. All rights reserved.
+  io/test/com/fleeksoft/io/bufferedinputstream/ReadZeroBytes.kt
+
+Copyright (c) 2005, Oracle and/or its affiliates. All rights reserved.
+  io/test/com/fleeksoft/io/reader/OpsAfterClose.kt
+
+Copyright (c) 2010, Oracle and/or its affiliates. All rights reserved.
+  io/test/com/fleeksoft/io/bytearrayinputstream/Skip.kt
+
+Copyright (c) 2013, 2021, Oracle and/or its affiliates. All rights reserved.
+  io/test/com/fleeksoft/io/bufferedinputstream/LargeCopyWithMark.kt
+
+Copyright (c) 2015, 2017, Oracle and/or its affiliates. All rights reserved.
+  io/test/com/fleeksoft/io/inputstream/ReadAllBytes.kt
+
+Copyright (c) 2015, 2020, Oracle and/or its affiliates. All rights reserved.
+  io/test/com/fleeksoft/io/inputstream/ReadNBytes.kt
+
+Copyright (c) 2015, Oracle and/or its affiliates. All rights reserved.
+  io/test/com/fleeksoft/io/reader/ReaderBulkReadContract.kt
+
+Copyright (c) 2016, Oracle and/or its affiliates. All rights reserved.
+  io/test/com/fleeksoft/io/chararrayreader/OverflowInRead.kt
+  io/test/com/fleeksoft/io/chararrayreader/OverflowInSkip.kt
+
+Copyright (c) 2018, 2021, Oracle and/or its affiliates. All rights reserved.
+  io/test/com/fleeksoft/io/bytearrayinputstream/ReadAllReadNTransferTo.kt
+
+Copyright (c) 2020, Oracle and/or its affiliates. All rights reserved.
+  io/test/com/fleeksoft/io/reader/ReadIntoZeroLengthArray.kt
+
+Copyright (c) 2021, 2022, Oracle and/or its affiliates. All rights reserved.
+  io/test/com/fleeksoft/io/inputstreamreader/ReadCharBuffer.kt
+
+Copyright (c) 2021, Oracle and/or its affiliates. All rights reserved.
+  io/test/com/fleeksoft/io/chararrayreader/ReadCharBuffer.kt
+  io/test/com/fleeksoft/io/reader/ReadCharBuffer.kt
+  io/test/com/fleeksoft/io/reader/ReadIntoReadOnlyBuffer.kt
+
+Copyright (c) 2022, Oracle and/or its affiliates. All rights reserved.
+  io/test/com/fleeksoft/io/inputstreamreader/StatefulDecoderNearEOF.kt

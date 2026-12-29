@@ -23,6 +23,9 @@
  * questions.
  */
 
+// Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK java.base/java/io/Flushable.java.
+// Changes recorded on 2025-02-14.
+
 package com.fleeksoft.io
 
 /**

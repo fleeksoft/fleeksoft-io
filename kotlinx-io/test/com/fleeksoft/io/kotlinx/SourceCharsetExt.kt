@@ -1,3 +1,13 @@
+/*
+ * Copyright 2017-2023 JetBrains s.r.o. and respective authors and developers.
+ * Copyright (C) 2014 Square, Inc.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+// Adapted by Fleek Soft from kotlinx-io (SourcesJvm.kt).
+// Changes recorded on 2024-11-22.
+
 @file:OptIn(InternalIoApi::class, UnsafeIoApi::class)
 
 package com.fleeksoft.io.kotlinx

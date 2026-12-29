@@ -27,7 +27,7 @@ product:
 
 description: Kotlin Multiplatform IO
 
-apply: [//common.module-template.yaml]
+apply: [//common.module-template.yaml, //openjdk.module-template.yaml]
 
 aliases:
   - jvmAndAndroid: [jvm, android]
@@ -43,6 +43,11 @@ aliases:
 settings:
   android:
     namespace: com.fleeksoft.io.core
+  publishing:
+    pom:
+      licenses:
+        - name: Unicode-3.0
+          url: https://spdx.org/licenses/Unicode-3.0.html
 
 dependencies@android:
   - $libs.androidx.annotation
