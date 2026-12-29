@@ -3,10 +3,10 @@ name: test
 on:
   push:
     branches: [main, develop]
-    paths-ignore: ["**.md"]
+    paths: ["**", "!**.md", "LICENSE.md"]
   pull_request:
     branches: [main, develop]
-    paths-ignore: ["**.md"]
+    paths: ["**", "!**.md", "LICENSE.md"]
   workflow_dispatch:
 
 concurrency:
@@ -67,3 +67,5 @@ jobs:
         run: ./publishToMaven.sh
       - name: Verify Maven metadata and artifacts for every configured target
         run: ruby scripts/verify-maven-local.rb
+      - name: Verify source distribution and compile stream extensions separately
+        run: ruby scripts/verify-source-distribution.rb

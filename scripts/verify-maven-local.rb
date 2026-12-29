@@ -10,28 +10,54 @@ APACHE = ["Apache-2.0", "https://opensource.org/licenses/Apache-2.0"]
 OPENJDK = ["GPL-2.0-only WITH Classpath-exception-2.0", "https://github.com/openjdk/jdk/blob/master/LICENSE"]
 UNICODE = ["Unicode-3.0", "https://spdx.org/licenses/Unicode-3.0.html"]
 
+# Hash of the OpenJDK 23 GPLv2 and Classpath Exception text, excluding the final newline.
+OPENJDK_LICENSE_SHA256 = "40a4e0e442a062980af8e8a940edd49446686224ba4adf86c21d4aa7d03a3a39"
+
+def verify_classpath_exception
+  grant = "Fleek Soft preserves the Classpath Exception and extends it to its own modifications"
+  %w[LICENSE.md NOTICE].each do |file|
+    abort "Missing Classpath Exception grant in #{file}" unless File.read(file).include?(grant)
+  end
+  terms = File.read("LICENSE.md")[/(The GNU General Public License \(GPL\)\n.*?)\n```/m, 1]
+  unless terms && Digest::SHA256.hexdigest(terms) == OPENJDK_LICENSE_SHA256
+    abort "Review the full OpenJDK license and Classpath Exception in LICENSE.md"
+  end
+end
+
 # Derive the expected modules from the source headers independently of the POM templates.
 def openjdk_modules
   notices = Hash.new { |h, path| h[path] = [] }
+  section = nil
   copyright = nil
   File.foreach("NOTICE", chomp: true) do |line|
+    section = :library if line == "Library sources (#{OPENJDK.first})"
+    section = :test if line == "Test sources (GPL-2.0-only)"
+    next unless section
     copyright = line if line.start_with?("Copyright (c)") && line.include?("Oracle")
-    notices[line.strip] << copyright if line.start_with?("  ") && line.end_with?(".kt")
+    notices[[section, line.strip]] << copyright if line.start_with?("  ") && line.end_with?(".kt")
   end
   modules = []
   Dir.glob("*/{src,test}*/**/*.kt").each do |file|
     source = File.read(file)
-    next unless source.include?("GNU General Public License")
-    # One Kotlin file can contain ports from several OpenJDK files.
-    expected = source.scan(/Copyright \(c\).*Oracle.*$/)
-    if expected.empty? || notices.delete(file)&.sort != expected.sort
-      abort "Check Oracle attribution for #{file} in NOTICE"
-    end
+    next unless source.include?("GNU General Public License") || source.include?("SPDX-License-Identifier: GPL-")
     name, source_set = file.split("/")
     test = source_set.start_with?("test")
-    exceptions = source.scan('subject to the "Classpath" exception').size
-    abort "Review license for #{file}" unless exceptions == (test ? 0 : expected.size)
-    modules << name unless test
+    section = test ? :test : :library
+    # One Kotlin file can contain ports from several OpenJDK files.
+    expected = source.scan(/Copyright \(c\).*Oracle.*$/)
+    if expected.empty? || notices.delete([section, file])&.sort != expected.sort
+      abort "Check Oracle attribution for #{file} in NOTICE"
+    end
+    identifiers = source.scan(/SPDX-License-Identifier: (.+)$/).flatten
+    expected_id = test ? "GPL-2.0-only" : OPENJDK.first
+    abort "Conflicting license in #{file}" unless identifiers.all? { |id| id == expected_id }
+    if test
+      abort "Review license for #{file}" if source.include?('"Classpath" exception')
+    else
+      exceptions = source.scan(/Oracle designates this\s+\* particular file as subject to the "Classpath" exception/)
+      abort "Review license for #{file}" unless exceptions.size == expected.size
+      modules << name
+    end
   end
   abort "Stale entries in NOTICE: #{notices.keys}" unless notices.empty?
   modules.uniq
@@ -47,6 +73,17 @@ def verify_notices(archive, directory, files)
   files.each do |file|
     entry = "#{directory}/#{File.basename(file)}"
     abort "Incorrect #{entry} in #{archive}" unless extract(archive, entry) == File.binread(file)
+  end
+end
+
+# Root source archives include both the common declarations and the non-JVM ports.
+def verify_library_sources(archive, name)
+  { "src" => "commonMain", "src@nonJvm" => "nonJvmMain" }.each do |source, target|
+    directory = "#{name}/#{source}/"
+    Dir.glob("#{directory}**/*.kt").each do |file|
+      entry = "#{target}/#{file.delete_prefix(directory)}"
+      abort "Outdated source or header for #{file} in #{archive}" unless extract(archive, entry) == File.binread(file)
+    end
   end
 end
 
@@ -88,6 +125,7 @@ end
 
 repository = File.expand_path(ARGV.fetch(0, "~/.m2/repository"))
 Dir.chdir(File.expand_path("..", __dir__)) do
+  verify_classpath_exception
   modules_with_openjdk = openjdk_modules
   defaults = YAML.load_file("common.module-template.yaml").fetch("settings").fetch("publishing")
   YAML.load_file("project.yaml").fetch("modules").each do |name|
@@ -98,6 +136,7 @@ Dir.chdir(File.expand_path("..", __dir__)) do
     dir = "#{repository}/#{group}/#{name}/#{version}"
     openjdk = modules_with_openjdk.include?(name)
     root = publication("#{dir}/#{name}-#{version}.module", name, openjdk)
+    verify_library_sources("#{dir}/#{name}-#{version}-sources.jar", name)
     targets = root.map { |v| v["available-at"] }.compact.uniq
     # Kotlin publishes wasmJs and wasmWasi with hyphenated artifact suffixes.
     actual = targets.map { |t| t.fetch("module").delete_prefix("#{name}-").delete("-") }

@@ -3,8 +3,10 @@ https://github.com/fleeksoft/fleeksoft-io
 
 Copyright (c) 2024 Fleek Soft
 
-The io and io-core stream extensions include code adapted from the Kotlin
-standard library under Apache-2.0 (see LICENSE-APACHE.txt).
+The following stream extensions adapt the Kotlin standard library under
+Apache-2.0 (see LICENSE-APACHE.txt) and use the public IO and charset APIs.
+  io-core/src/com/fleeksoft/io/StreamCoreExt.kt
+  io/src/com/fleeksoft/io/StreamExt.kt
 https://github.com/JetBrains/kotlin
 Copyright 2010-2018 JetBrains s.r.o. and Kotlin Programming Language contributors.
 
@@ -24,6 +26,11 @@ https://github.com/openjdk/jdk
 Fleek Soft adapted portions of OpenJDK for Kotlin Multiplatform, including
 character sets, buffers, streams, readers, URI handling and tests. Changes
 include Kotlin translations, common declarations and platform implementations.
+
+Fleek Soft preserves the Classpath Exception and extends it to its own modifications
+of the OpenJDK library sources listed below, including the Kotlin ports, to the
+extent it holds the relevant rights. See LICENSE.md for the full terms.
+The GPLv2-only test sources remain outside this exception.
 
 The following notices group the files by their original Oracle copyright lines.
 A file that adapts several sources can appear more than once. Paths are relative
@@ -113,7 +120,7 @@ Copyright (c) 2000, 2023, Oracle and/or its affiliates. All rights reserved.
   io-core/src@nonJvm/com/fleeksoft/io/Buffer.nonJvm.kt
   io-core/src@nonJvm/com/fleeksoft/io/ByteBuffer.nonJvm.kt
   io-core/src@nonJvm/com/fleeksoft/io/CharBuffer.nonJvm.kt
-  io-core/src@nonJvm/com/fleeksoft/io/exception/Exceptions.noJvm.kt
+  io-core/src@nonJvm/com/fleeksoft/io/exception/URISyntaxException.nonJvm.kt
   uri/src/com/fleeksoft/net/URI.kt
   uri/src@nonJvm/com/fleeksoft/net/URI.nonJvm.kt
 

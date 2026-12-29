@@ -196,13 +196,25 @@ Run the following on macOS with Xcode and the Android SDK available to publish e
 verify the resulting files with the system Ruby.
 
 ```sh
-./kotlin publish mavenLocal
+./publishToMaven.sh
 ruby scripts/verify-maven-local.rb
+ruby scripts/verify-source-distribution.rb
 ```
 
-`./publishToMaven.sh` also publishes to Maven Local by default. Use a checkout that preserves symbolic links
-so the license and notice files resolve to the project originals. The verification script checks the
+`./publishToMaven.sh` publishes to Maven Local by default and selects a fresh build directory when
+license or notice content changes. Use a checkout that preserves symbolic links so the license
+and notice files resolve to the project originals. The verification script checks the
 published POMs, source JARs and JVM and Android packages against those originals.
+
+The source distribution check creates `build/distributions/fleeksoft-io-sources.tar.gz`
+with the library sources, license files, build configuration, wrappers and scripts.
+In a temporary copy, it compiles the Apache-licensed `StreamCoreExt.kt` and `StreamExt.kt`
+as separate JVM and macOS arm64 modules against the public APIs. The published modules
+keep their existing packages and dependencies.
+
+For each release, run both checks from the same clean checkout used to build the binaries.
+Distribute the matching source archive alongside the binaries. The per-module
+`-sources.jar` files omit the project build scripts.
 
 Six modules publish 23 platforms each. The Okio adapter
 publishes 19 because it excludes the four Android Native architectures. Both Wasm/JS and Wasm/WASI
@@ -210,15 +222,19 @@ are included. Set the release version in [common.module-template.yaml](common.mo
 
 ## 🤝 Contributing
 
-Contributions are welcome!
-Open an issue or submit a pull request to improve features, fix bugs, or enhance documentation.
+Contributions are welcome! Open an issue or submit a pull request to improve features,
+fix bugs or enhance documentation. Keep upstream notices intact. When modifying an OpenJDK
+library port, preserve its Classpath Exception on your changes and record the changes
+and dates. Keep independently licensed extensions in separate files.
 
 ## 📄 Licenses
 
 Independent Fleek Soft code and the Kotlin, kotlinx-io and Okio adaptations use Apache-2.0.
 The `charset`, `charset-ext`, `io`, `io-core` and `uri` libraries also include OpenJDK ports
-under GPLv2 only with the Classpath Exception. The Unicode character data in `io-core` uses
-Unicode License v3. The GPLv2-only OpenJDK tests and MIT-licensed jsoup tests are excluded
+under GPLv2 only with the Classpath Exception. Fleek Soft extends the exception to its
+own modifications of those ports as described in [LICENSE.md](LICENSE.md#classpath-exception-for-the-kotlin-ports).
+The Unicode character data in `io-core` uses Unicode License v3.
+The GPLv2-only OpenJDK tests and MIT-licensed jsoup tests are excluded
 from publications. See [LICENSE.md](LICENSE.md) for the terms and [NOTICE](NOTICE) for attribution.
 
 Each module ships license and notice files under `commonMain/` in its `-sources.jar` and under

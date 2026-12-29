@@ -4,16 +4,28 @@ The following licenses apply to the indicated portions of the code. Multiple ent
 module's POM describe its components. They do not offer a choice of license for the same code.
 
 - **[Apache-2.0](LICENSE-APACHE.txt)** applies to independent Fleek Soft code and the attributed
-  adaptations from the Kotlin standard library, kotlinx-io and Okio. The two adapter libraries
-  (`kotlinx-io` and `okio`) contain Apache-2.0 code.
+  adaptations from the Kotlin standard library, kotlinx-io and Okio. This includes the separate
+  stream extensions in `StreamCoreExt.kt` and `StreamExt.kt`. The `kotlinx-io` and `okio` adapters
+  use Apache-2.0 and both depend on `io-core`, whose components retain their own terms.
 - **[GPL-2.0-only WITH Classpath-exception-2.0](#openjdk-license)** applies to the OpenJDK
   library ports designated in their source headers. The `charset`, `io-core`, `io` and `uri`
   modules contain such ports in common and non-JVM sources. The `charset-ext` and
   `charset-ext-big` modules contain them in non-JVM sources. The latter module is outside
-  the current build. The Classpath Exception permits linking with independent modules
-  under the conditions stated at the end of the OpenJDK license below.
+  the current build.
 - **[Unicode-3.0](#unicode-license-v3)** applies to the Unicode character data in the
   `io-core` non-JVM character tables.
+
+## Classpath Exception for the Kotlin ports
+
+Fleek Soft preserves the Classpath Exception and extends it to its own modifications
+of the OpenJDK library sources listed in [NOTICE](NOTICE), including the Kotlin ports.
+Fleek Soft licenses those modifications under **GPL-2.0-only WITH Classpath-exception-2.0**
+to the extent that it holds the relevant rights. Third-party copyright and license
+notices remain in force.
+
+The exception permits static or dynamic linking with independent modules under the
+conditions in the [full exception below](#openjdk-license). It does not apply to the
+GPLv2-only test sources.
 
 ## Tests
 
