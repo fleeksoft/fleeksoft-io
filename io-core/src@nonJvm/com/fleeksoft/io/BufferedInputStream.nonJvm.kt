@@ -23,6 +23,9 @@
  * questions.
  */
 
+// Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK java.base/java/io/BufferedInputStream.java.
+// Changes recorded on 2024-10-29, 2024-10-30, 2025-02-14.
+
 package com.fleeksoft.io
 
 import com.fleeksoft.io.exception.IOException

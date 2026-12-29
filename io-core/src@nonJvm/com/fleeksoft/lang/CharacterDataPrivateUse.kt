@@ -22,6 +22,9 @@
  * or visit www.oracle.com if you need additional information or have any
  * questions.
  */
+
+// Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK java.base/java/lang/CharacterDataPrivateUse.java.
+// Changes recorded on 2024-11-14.
 package com.fleeksoft.lang
 
 /** The CharacterData class encapsulates the large tables found in

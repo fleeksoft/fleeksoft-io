@@ -1,3 +1,14 @@
+/*
+ * Copyright 2017-2023 JetBrains s.r.o. and respective authors and developers.
+ * Copyright (C) 2014 Square, Inc.
+ * Copyright (C) 2018 Square, Inc.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+// Adapted by Fleek Soft from kotlinx-io (SinksJvm.kt, -Util.kt).
+// Changes recorded on 2024-11-06.
+
 package com.fleeksoft.io.kotlinx
 
 import com.fleeksoft.charset.Charset

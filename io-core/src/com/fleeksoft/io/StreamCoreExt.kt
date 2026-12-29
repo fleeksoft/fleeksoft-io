@@ -1,3 +1,12 @@
+/*
+ * Copyright 2010-2018 JetBrains s.r.o. and Kotlin Programming Language contributors.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+// Adapted by Fleek Soft from the Kotlin standard library (IOStreams.kt, ReadWrite.kt).
+// Changes recorded on 2024-11-29, 2026-02-04.
+
 @file:OptIn(ExperimentalContracts::class)
 
 package com.fleeksoft.io

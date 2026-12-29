@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 package com.fleeksoft.io.exception
 
 actual open class IOException : Exception {
@@ -46,47 +48,6 @@ actual class UncheckedIOException : RuntimeException {
     actual override val cause: IOException?
         get() = super.cause as IOException?
 }
-
-
-actual class URISyntaxException : Exception {
-    private var _input: String = ""
-    private var _index: Int = -1
-    private var _reason: String
-
-    actual constructor(input: String, reason: String, index: Int) : super(reason) {
-        if (index < -1) {
-            throw IllegalArgumentException()
-        } else {
-            this._input = input
-            this._index = index
-        }
-        this._reason = reason
-    }
-
-    actual fun getInput(): String = _input
-    actual fun getIndex(): Int = _index
-
-    actual constructor(input: String, reason: String) : this(input, reason, -1)
-
-    actual fun getReason(): String {
-        return _reason
-    }
-
-    override val message: String?
-        get() {
-            val sb = StringBuilder()
-            sb.append(_reason)
-            if (this._index > -1) {
-                sb.append(" at index ")
-                sb.append(this._index)
-            }
-
-            sb.append(": ")
-            sb.append(this._input)
-            return sb.toString()
-        }
-}
-
 
 actual class NegativeArraySizeException: RuntimeException {
     actual constructor() : super()

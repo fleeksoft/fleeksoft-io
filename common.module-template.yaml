@@ -1,13 +1,31 @@
+repositories:
+  - url: mavenLocal
+    resolve: false
+    publish: true
+
 settings:
-#  kotlin:
-#    apiVersion: 2.0
-#    languageVersion: 2.0
+  kotlin:
+    version: 2.4.21
+    freeCompilerArgs: [-Xexpect-actual-classes]
   jvm:
     release: 17
   android:
-    compileSdk: 35
+    compileSdk: 36
     minSdk: 21
-    namespace: "com.fleeksoft.io"
-
-test-dependencies:
-  - $kotlin-test
+  publishing:
+    enabled: true
+    version: 0.0.9
+    group: com.fleeksoft.io
+    publishSources: true
+    signArtifacts: true
+    mavenCentral: enabled
+    pom:
+      url: https://github.com/fleeksoft/fleeksoft-io
+      scm: https://github.com/fleeksoft/fleeksoft-io.git
+      licenses:
+        - name: Apache-2.0
+          url: https://opensource.org/licenses/Apache-2.0
+      developers:
+        - name: Sabeeh Ul Hussnain Anjum
+          email: fleeksoft@gmail.com
+          organization: Fleek Soft

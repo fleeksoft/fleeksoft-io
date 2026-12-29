@@ -1,3 +1,29 @@
+/*
+ * Copyright (c) 1999, Oracle and/or its affiliates. All rights reserved.
+ * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+ *
+ * This code is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License version 2 only, as
+ * published by the Free Software Foundation.
+ *
+ * This code is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License
+ * version 2 for more details (a copy is included in the LICENSE file that
+ * accompanied this code).
+ *
+ * You should have received a copy of the GNU General Public License version
+ * 2 along with this work; if not, write to the Free Software Foundation,
+ * Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301 USA.
+ *
+ * Please contact Oracle, 500 Oracle Parkway, Redwood Shores, CA 94065 USA
+ * or visit www.oracle.com if you need additional information or have any
+ * questions.
+ */
+
+// Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK test/jdk/java/io/BufferedReader/ReadLine.java.
+// Changes recorded on 2024-10-29, 2026-12-29.
+
 package com.fleeksoft.io.bufferedreader
 
 import com.fleeksoft.io.BufferedReader
@@ -11,7 +37,7 @@ import kotlin.test.Test
  *          operation that resulted in reading a line terminated by a
  *          carriage return (\r).
  */
-class ReadLine {
+class ReadLineTest {
 
     @Test
     fun main() {
@@ -29,7 +55,7 @@ class ReadLine {
         // test 1 "LF-Only\n"
         // test 2 "CR-Only\r"
         for (i in 0..2) {
-            reader = BufferedReader(ReadLine.BoundedReader(strings[i]!![0]!!), strings[i]!![0]!!.length)
+            reader = BufferedReader(BoundedReader(strings[i]!![0]!!), strings[i]!![0]!!.length)
             if (!reader.readLine().equals(strings[i]!![1])) throw RuntimeException("Read incorrect text")
         }
 
@@ -58,7 +84,7 @@ class ReadLine {
         // 1.  For lines ending with CR/LF only.
 
         // uses "CR/LF line\r\nMore data"
-        reader = BufferedReader(ReadLine.BoundedReader(strings[3]!![0]!!), strings[3]!![0]!!.length)
+        reader = BufferedReader(BoundedReader(strings[3]!![0]!!), strings[3]!![0]!!.length)
         reader.readLine()
         if (reader.read().toChar() != 'M') {
             throw RuntimeException("Read() failed")
@@ -69,7 +95,7 @@ class ReadLine {
         // read of a CR/LF terminated line behaves correctly.
 
         // uses "CR/LF line\r\nMore data"
-        reader = BufferedReader(ReadLine.BoundedReader(strings[3]!![0]!!), strings[3]!![0]!!.length)
+        reader = BufferedReader(BoundedReader(strings[3]!![0]!!), strings[3]!![0]!!.length)
         reader.readLine()
 
         val buf = CharArray(9)

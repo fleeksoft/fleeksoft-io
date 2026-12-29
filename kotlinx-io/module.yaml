@@ -1,16 +1,41 @@
 product:
-  type: lib
-  platforms: [ jvm, js, wasm, android, linuxX64, linuxArm64, tvosArm64, tvosX64, tvosSimulatorArm64, macosX64, macosArm64, iosArm64, iosSimulatorArm64, iosX64, watchosArm32, watchosArm64, watchosDeviceArm64, watchosSimulatorArm64, mingwX64, androidNativeX64, androidNativeX86, androidNativeArm64, androidNativeArm32 ]
+  type: kmp/lib
+  platforms:
+    - jvm
+    - android
+    - js
+    - wasmJs
+    - wasmWasi
+    - iosArm64
+    - iosSimulatorArm64
+    - iosX64
+    - macosArm64
+    - macosX64
+    - tvosArm64
+    - tvosSimulatorArm64
+    - tvosX64
+    - watchosArm64
+    - watchosDeviceArm64
+    - watchosSimulatorArm64
+    - linuxArm64
+    - linuxX64
+    - mingwX64
+    - androidNativeArm32
+    - androidNativeArm64
+    - androidNativeX64
+    - androidNativeX86
 
-apply: [ ../common.module-template.yaml ]
+description: Kotlin Multiplatform IO
 
-aliases:
-  - jvmAndAndroid: [ jvm, android ]
-  - nonJvm: [ js, wasm, linuxX64, linuxArm64, tvosArm64, tvosX64, tvosSimulatorArm64, macosX64, macosArm64, iosArm64, iosSimulatorArm64, iosX64, watchosArm32, watchosArm64, watchosDeviceArm64, watchosSimulatorArm64, mingwX64, androidNativeX64, androidNativeX86, androidNativeArm64, androidNativeArm32 ]
+apply: [//common.module-template.yaml]
+
+settings:
+  android:
+    namespace: com.fleeksoft.kotlinx.io
 
 dependencies:
-  - ../io-core: exported
+  - //io-core: exported
   - $libs.kotlinx.io: exported
 
 test-dependencies:
-  - ../io
+  - //io

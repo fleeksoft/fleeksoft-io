@@ -23,6 +23,9 @@
  * questions.
  */
 
+// Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK java.base/sun/nio/cs/UTF_8.java.
+// Changes recorded on 2024-10-18, 2024-10-22, 2024-10-30, 2024-11-20, 2024-12-17, 2026-12-29.
+
 package com.fleeksoft.charset.cs.utf
 
 import com.fleeksoft.charset.Charset
@@ -152,8 +155,65 @@ class UTF_8 : Unicode("UTF-8") {
                 return xflow(src, sp, sl, dst, dp, 0)
             }
 
+            private fun decodeBufferLoop(src: ByteBuffer, dst: CharBuffer): CoderResult {
+                var mark = src.position()
+                val limit = src.limit()
+                while (mark < limit) {
+                    val b1 = src.getInt()
+                    if (b1 >= 0) {
+                        if (!dst.hasRemaining()) return xflow(src, mark, 1)
+                        dst.put(b1.toChar())
+                        mark++
+                    } else if ((b1 shr 5) == -2 && (b1 and 0x1e) != 0) {
+                        if (limit - mark < 2 || !dst.hasRemaining()) return xflow(src, mark, 2)
+                        val b2 = src.getInt()
+                        if (isNotContinuation(b2)) return malformedForLength(src, mark, 1)
+                        dst.put((((b1 and 0x1f) shl 6) or (b2 and 0x3f)).toChar())
+                        mark += 2
+                    } else if ((b1 shr 4) == -2) {
+                        val remaining = limit - mark
+                        if (remaining < 3 || !dst.hasRemaining()) {
+                            if (remaining > 1 && isMalformed3_2(b1, src.getInt()))
+                                return malformedForLength(src, mark, 1)
+                            return xflow(src, mark, 3)
+                        }
+                        val b2 = src.getInt()
+                        val b3 = src.getInt()
+                        if (isMalformed3(b1, b2, b3)) return malformed(src, mark, 3)
+                        val c = (((b1 and 0x0f) shl 12) or ((b2 and 0x3f) shl 6) or (b3 and 0x3f)).toChar()
+                        if (c.isSurrogate()) return malformedForLength(src, mark, 3)
+                        dst.put(c)
+                        mark += 3
+                    } else if ((b1 shr 3) == -2) {
+                        val remaining = limit - mark
+                        if (remaining < 4 || dst.remaining() < 2) {
+                            val lead = b1 and 0xff
+                            if (lead > 0xf4 || remaining > 1 && isMalformed4_2(lead, src.getInt() and 0xff))
+                                return malformedForLength(src, mark, 1)
+                            if (remaining > 2 && isMalformed4_3(src.getInt()))
+                                return malformedForLength(src, mark, 2)
+                            return xflow(src, mark, 4)
+                        }
+                        val b2 = src.getInt()
+                        val b3 = src.getInt()
+                        val b4 = src.getInt()
+                        val uc = ((b1 and 7) shl 18) or ((b2 and 0x3f) shl 12) or
+                                ((b3 and 0x3f) shl 6) or (b4 and 0x3f)
+                        if (isMalformed4(b2, b3, b4) || !Character.isSupplementaryCodePoint(uc))
+                            return malformed(src, mark, 4)
+                        dst.put(Character.highSurrogate(uc))
+                        dst.put(Character.lowSurrogate(uc))
+                        mark += 4
+                    } else {
+                        return malformed(src, mark, 1)
+                    }
+                }
+                return xflow(src, mark, 0)
+            }
+
             override fun decodeLoop(src: ByteBuffer, dst: CharBuffer): CoderResult {
-                return decodeArrayLoop(src, dst)
+                return if (src.hasArray() && dst.hasArray()) decodeArrayLoop(src, dst)
+                else decodeBufferLoop(src, dst)
             }
 
             companion object {

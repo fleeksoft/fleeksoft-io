@@ -23,6 +23,9 @@
  * questions.
  */
 
+// Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK java.base/java/nio/charset/Charset.java.
+// Changes recorded on 2024-10-22, 2024-10-23, 2024-10-30, 2024-11-20, 2024-12-17.
+
 @file:OptIn(InternalCharsetApi::class)
 package com.fleeksoft.charset
 

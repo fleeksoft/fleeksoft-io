@@ -1,3 +1,14 @@
+/*
+ * Copyright 2017-2023 JetBrains s.r.o. and respective authors and developers.
+ * Copyright (C) 2014 Square, Inc.
+ * Copyright (C) 2018 Square, Inc.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+// Adapted by Fleek Soft from kotlinx-io (BuffersJvm.kt, -Util.kt).
+// Changes recorded on 2024-11-06, 2024-11-22, 2026-12-29.
+
 @file:OptIn(UnsafeIoApi::class)
 
 package com.fleeksoft.io.kotlinx
@@ -66,6 +77,7 @@ private fun Buffer.write(input: InputStream, byteCount: Long, forever: Boolean) 
 
 
 public fun Buffer.readAtMostTo(sink: ByteBuffer): Int {
+    if (!sink.hasRemaining()) return 0
     if (exhausted()) return -1
     var toCopy = 0
     UnsafeBufferOperations.readFromHead(this) { data, pos, limit ->

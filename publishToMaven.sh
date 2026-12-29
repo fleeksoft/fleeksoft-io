@@ -1,22 +1,17 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
 
-# Stop the script if any command fails
-set -e
-
-# Default publishing task
-PUBLISH_TASK="publishToMavenLocal"
-
-# Check for the --remote flag
-if [ "$1" == "--remote" ]; then
-  PUBLISH_TASK="publishAllPublicationsToMavenCentralRepository"
-  shift
+cd "$(dirname "$0")"
+if (( $# == 0 )); then
+  repository=mavenLocal
+elif (( $# == 1 )) && [[ "$1" == --remote ]]; then
+  repository=mavenCentral
+else
+  echo "Usage: $0 [--remote]" >&2
+  exit 2
 fi
 
-projects=("io-core" "io" "uri" "kotlinx-io" "okio" "charset" "charset-ext")
-
-for projectName in "${projects[@]}"; do
-  echo "Publishing $projectName"
-  ./gradlew ":$projectName:$PUBLISH_TASK" -PlibBuildType="$buildType" --quiet --warning-mode=none --no-configuration-cache
-done
-
-echo "Publishing completed successfully."
+# The incremental packager can reuse stale resources when only a symlink's
+# target changes. Share build outputs only for identical license inputs.
+license_key=$(cksum LICENSE.md LICENSE-APACHE.txt NOTICE kotlinx-io/NOTICE okio/NOTICE | cksum)
+exec ./kotlin publish --build-dir="build/publish-${license_key%% *}" "$repository"

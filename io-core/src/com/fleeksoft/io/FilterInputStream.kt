@@ -23,6 +23,9 @@
  * questions.
  */
 
+// Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK java.base/java/io/FilterInputStream.java.
+// Changes recorded on 2024-10-29, 2024-11-11, 2025-02-14.
+
 package com.fleeksoft.io
 
 expect open class FilterInputStream protected constructor(input: InputStream?) : InputStream {

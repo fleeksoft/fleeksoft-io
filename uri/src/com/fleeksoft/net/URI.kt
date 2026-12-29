@@ -23,6 +23,9 @@
  * questions.
  */
 
+// Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK java.base/java/net/URI.java.
+// Changes recorded on 2024-11-14.
+
 package com.fleeksoft.net
 
 expect class URI : Comparable<URI> {

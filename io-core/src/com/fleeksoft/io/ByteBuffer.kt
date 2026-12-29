@@ -23,6 +23,9 @@
  * questions.
  */
 
+// Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK java.base/java/nio/ByteBuffer.java.
+// Changes recorded on 2024-10-18, 2024-10-22, 2024-10-23, 2024-10-29, 2024-11-11.
+
 package com.fleeksoft.io
 
 expect abstract class ByteBuffer : Buffer, Comparable<ByteBuffer> {

@@ -23,6 +23,9 @@
  * questions.
  */
 
+// Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK java.base/java/io/CharArrayReader.java.
+// Changes recorded on 2024-10-29, 2024-11-11.
+
 package com.fleeksoft.io
 
 expect class CharArrayReader: Reader {

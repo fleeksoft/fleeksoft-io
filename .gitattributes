@@ -1,0 +1,3 @@
+/kotlin text eol=lf
+/kotlin.bat text eol=crlf
+/publishToMaven.sh text eol=lf

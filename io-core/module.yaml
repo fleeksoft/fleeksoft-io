@@ -1,15 +1,56 @@
 product:
-  type: lib
-  platforms: [ jvm, js, wasm, android, linuxX64, linuxArm64, tvosArm64, tvosX64, tvosSimulatorArm64, macosX64, macosArm64, iosArm64, iosSimulatorArm64, iosX64, watchosArm32, watchosArm64, watchosDeviceArm64, watchosSimulatorArm64, mingwX64, androidNativeX64, androidNativeX86, androidNativeArm64, androidNativeArm32]
+  type: kmp/lib
+  platforms:
+    - jvm
+    - android
+    - js
+    - wasmJs
+    - wasmWasi
+    - iosArm64
+    - iosSimulatorArm64
+    - iosX64
+    - macosArm64
+    - macosX64
+    - tvosArm64
+    - tvosSimulatorArm64
+    - tvosX64
+    - watchosArm64
+    - watchosDeviceArm64
+    - watchosSimulatorArm64
+    - linuxArm64
+    - linuxX64
+    - mingwX64
+    - androidNativeArm32
+    - androidNativeArm64
+    - androidNativeX64
+    - androidNativeX86
 
-apply: [ ../common.module-template.yaml ]
+description: Kotlin Multiplatform IO
 
-repositories:
-  - mavenLocal
+apply: [//common.module-template.yaml, //openjdk.module-template.yaml]
 
 aliases:
-  - jvmAndAndroid: [ jvm, android ]
-  - nonJvm: [ js, wasm, linuxX64, linuxArm64, tvosArm64, tvosX64, tvosSimulatorArm64, macosX64, macosArm64, iosArm64, iosSimulatorArm64, iosX64, watchosArm32, watchosArm64, watchosDeviceArm64, watchosSimulatorArm64, mingwX64, androidNativeX64, androidNativeX86, androidNativeArm64, androidNativeArm32]
+  - jvmAndAndroid: [jvm, android]
+  - nonJvm: [
+      js, wasmJs, wasmWasi,
+      iosArm64, iosSimulatorArm64, iosX64, macosArm64, macosX64,
+      tvosArm64, tvosSimulatorArm64, tvosX64,
+      watchosArm64, watchosDeviceArm64, watchosSimulatorArm64,
+      linuxArm64, linuxX64, mingwX64,
+      androidNativeArm32, androidNativeArm64, androidNativeX64, androidNativeX86
+    ]
+
+settings:
+  android:
+    namespace: com.fleeksoft.io.core
+  publishing:
+    pom:
+      licenses:
+        - name: Unicode-3.0
+          url: https://spdx.org/licenses/Unicode-3.0.html
 
 dependencies@android:
   - $libs.androidx.annotation
+
+dependencies@nonJvm:
+  - $libs.atomicfu

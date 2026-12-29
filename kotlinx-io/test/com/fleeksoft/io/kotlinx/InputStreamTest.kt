@@ -1,3 +1,13 @@
+/*
+ * Copyright 2010-2023 JetBrains s.r.o. and Kotlin Programming Language contributors.
+ * Copyright (C) 2018 Square, Inc.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+// Adapted by Fleek Soft from kotlinx-io (JvmPlatformTest.kt).
+// Changes recorded on 2024-11-06.
+
 package com.fleeksoft.io.kotlinx
 
 import com.fleeksoft.io.ByteArrayInputStream

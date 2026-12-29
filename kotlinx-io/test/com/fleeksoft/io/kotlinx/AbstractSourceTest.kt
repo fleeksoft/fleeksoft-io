@@ -1,3 +1,13 @@
+/*
+ * Copyright 2010-2023 JetBrains s.r.o. and Kotlin Programming Language contributors.
+ * Copyright (C) 2014 Square, Inc.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+// Adapted by Fleek Soft from kotlinx-io (AbstractSourceTestJVM.kt).
+// Changes recorded on 2024-11-06, 2024-11-07.
+
 package com.fleeksoft.io.kotlinx
 
 import kotlinx.io.Buffer
