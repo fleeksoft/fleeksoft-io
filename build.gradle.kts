@@ -27,7 +27,9 @@ allprojects {
         google()
         gradlePluginPortal()
         mavenLocal()
-        maven("https://maven.pkg.jetbrains.space/kotlin/p/kotlin/dev")
+        maven("https://redirector.kotlinlang.org/maven/dev") {
+            content { includeGroupAndSubgroups("org.jetbrains.kotlin") }
+        }
     }
     version = REAL_VERSION
     group = GROUP
