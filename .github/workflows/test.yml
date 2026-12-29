@@ -2,54 +2,68 @@ name: test
 
 on:
   push:
-    branches: [ "main", "develop" ]
-    paths-ignore: [ "**.md" ]
+    branches: [main, develop]
+    paths-ignore: ["**.md"]
   pull_request:
-    branches: [ "main", "develop" ]
-    paths-ignore: [ "**.md" ]
+    branches: [main, develop]
+    paths-ignore: ["**.md"]
   workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
-  build:
+  test:
     strategy:
+      fail-fast: false
       matrix:
-        java-version: ['17', '21', '25']
-        config: [
-            { target: android, os: ubuntu-latest, tasks: testDebugUnitTest testReleaseUnitTest, continueOnError: false },
-            { target: apple, os: macos-latest, tasks: iosX64Test iosSimulatorArm64Test macosX64Test macosArm64Test tvosX64Test tvosSimulatorArm64Test, continueOnError: false },
-            { target: js, os: ubuntu-latest, tasks: jsTest wasmJsTest, continueOnError: true },
-            { target: desktop, os: ubuntu-latest, tasks: jvmTest, continueOnError: false },
-            { target: windows, os: windows-latest, tasks: mingwX64Test, continueOnError: false },
-            { target: linux, os: ubuntu-latest, tasks: linuxX64Test, continueOnError: false },
-            { target: linux, os: ubuntu-latest, tasks: wasmWasiNodeTest, continueOnError: true },
-          ]
-    runs-on: ${{ matrix.config.os }}
-    name: Test ${{ matrix.config.target }} (JDK ${{ matrix.java-version }})
+        include:
+          - { platform: jvm, os: ubuntu-latest }
+          - { platform: android, os: ubuntu-latest }
+          - { platform: linuxX64, os: ubuntu-latest }
+          - { platform: mingwX64, os: windows-latest }
+          - { platform: macosArm64, os: macos-latest }
+          - { platform: macosX64, os: macos-latest }
+          - { platform: iosSimulatorArm64, os: macos-latest }
+          - { platform: wasmJs, os: ubuntu-latest }
+    runs-on: ${{ matrix.os }}
+    name: Test ${{ matrix.platform }}
     steps:
       - uses: actions/checkout@v4
-      - name: Setup JDK ${{ matrix.java-version }}
-        uses: actions/setup-java@v4
+      - name: Run platform tests
+        if: runner.os != 'Windows'
+        run: ./kotlin test --platform ${{ matrix.platform }}
+      - name: Run Windows tests
+        if: runner.os == 'Windows'
+        run: .\kotlin.bat test --platform ${{ matrix.platform }}
+      - name: Run Android release tests
+        if: matrix.platform == 'android'
+        run: ./kotlin test --platform android --variant release
+
+  node:
+    name: Test JavaScript and Wasm/WASI
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          java-version: ${{ matrix.java-version }}
-          distribution: 'temurin'
-
-      - name: Setup gradle
-        uses: gradle/actions/setup-gradle@v4
-
-      - name: Run tests for ${{ matrix.config.tasks }} on ${{ matrix.config.target }}
-        continue-on-error: ${{ matrix.config.continueOnError }}
+          node-version: 26
+      - name: Build and run Node tests
         run: |
-          ./gradlew ${{ matrix.config.tasks }}
-        shell: bash
-        working-directory: ${{ github.workspace }}
+          ./kotlin build --platform js --variant release
+          ./kotlin build --platform wasmWasi
+          node --test scripts/test-node.mjs
 
-      - name: Upload test results from ksoup-test module if failure
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: test-results-${{ matrix.config.target }}
-          path: charset-ext/build/reports/tests/**/*
+  publish-local:
+    # Apple library targets require a macOS host.
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and publish all library targets locally
+        run: ./publishToMaven.sh
+      - name: Verify Maven metadata and artifacts for every configured target
+        run: ruby scripts/verify-maven-local.rb

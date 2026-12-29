@@ -1,0 +1,8 @@
+modules:
+  - charset
+  - charset-ext
+  - io
+  - io-core
+  - kotlinx-io
+  - okio
+  - uri

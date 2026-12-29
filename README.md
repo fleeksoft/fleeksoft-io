@@ -106,7 +106,17 @@ Support for standard and extended character sets:
 
 ## 🛠 Installation
 
-Add dependencies in your `build.gradle.kts`:
+For a Kotlin Toolchain project, add the libraries you need to `module.yaml`.
+
+```yaml
+dependencies:
+  - com.fleeksoft.io:io-core:<version>
+  - com.fleeksoft.io:io:<version>
+  - com.fleeksoft.io:kotlinx-io:<version>
+  - com.fleeksoft.io:okio:<version>
+```
+
+For a Gradle project, use `build.gradle.kts`.
 
 ```kotlin
 commonMain.dependencies {
@@ -141,6 +151,58 @@ val charBuffer = CharBufferFactory.wrap(charArray)
 ```
 
 ---
+
+## Building and testing
+
+Use the checked-in Kotlin Toolchain 0.15.0 launcher (`./kotlin` on macOS and Linux, `kotlin.bat` on Windows).
+The [shared settings](common.module-template.yaml) pin Kotlin 2.4.21, JVM 17, Android SDK 36 and minimum Android API 21.
+The [project file](project.yaml) lists the seven library modules.
+
+On macOS with Xcode and the Android SDK installed, run the full build with `./kotlin build`.
+Use `-p` to build or test an individual platform.
+
+```sh
+./kotlin show modules
+./kotlin build -p jvm
+./kotlin test -p jvm
+./kotlin test -p android
+./kotlin test -p android -v release
+./kotlin test -p wasmJs
+```
+
+On Apple Silicon with an iOS simulator runtime and Rosetta installed, run the local suites together.
+Specifying the platforms avoids a Kotlin Toolchain 0.15.0 issue where `./kotlin test` tries to run
+tvOS and watchOS executables directly on macOS.
+
+```sh
+./kotlin test -p jvm -p android -p macosArm64 -p macosX64 -p iosSimulatorArm64 -p wasmJs
+./kotlin test -p android -v release
+```
+
+Use `-p linuxX64` on Linux or `-p mingwX64` on Windows for native desktop tests.
+
+For JavaScript and Wasm/WASI, build the test bundles and run them with Node.js 26.
+The [Node runner](scripts/test-node.mjs) gives each WASI suite a temporary directory for its file tests.
+
+```sh
+./kotlin build -p js -v release
+./kotlin build -p wasmWasi
+node --test scripts/test-node.mjs
+```
+
+### Publishing to Maven Local
+
+Run the following on macOS with Xcode and the Android SDK available to publish every library target and
+verify the resulting files with the system Ruby.
+
+```sh
+./kotlin publish mavenLocal
+ruby scripts/verify-maven-local.rb
+```
+
+`./publishToMaven.sh` also publishes to Maven Local by default. Six modules publish 23 platforms each. The Okio adapter
+publishes 19 because it excludes the four Android Native architectures. Both Wasm/JS and Wasm/WASI
+are included. Set the release version in [common.module-template.yaml](common.module-template.yaml).
 
 ## 🤝 Contributing
 
