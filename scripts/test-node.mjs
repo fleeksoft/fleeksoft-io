@@ -11,13 +11,21 @@ const directories = readdirSync(artifacts)
 const modules = suffix => directories.filter(d => d.endsWith(suffix)).map(d => d.slice(0, -suffix.length)).sort()
 const js = modules('jsTestrelease')
 const wasi = modules('wasmWasiTestdebug')
-assert.ok(js.length, 'Build the JS release tests first')
+// Modules with common test sources.
+const expected = ['charset', 'charset-ext', 'io', 'io-core', 'kotlinx-io', 'okio', 'uri']
+assert.deepEqual(js, expected, 'Expected JS tests for every module with common tests')
 assert.deepEqual(js, wasi, 'Expected matching JS and WASI test modules')
 
 // kotlin.test recognizes the Jasmine API. Adapt it to Node's built-in runner.
-Object.assign(globalThis, { describe, it, xdescribe: describe.skip, xit: it.skip })
+Object.assign(globalThis, { describe, xdescribe: describe.skip, xit: it.skip })
 for (const name of js) {
+  let registrations = 0
+  globalThis.it = (...args) => {
+    registrations++
+    return it(...args)
+  }
   await import(new URL(`${name}jsTestrelease/kotlin-output/${name}_test.mjs`, artifacts))
+  assert.ok(registrations > 0, `No JS tests registered for ${name}`)
 }
 
 for (const name of wasi) {

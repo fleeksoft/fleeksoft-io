@@ -34,7 +34,7 @@ import kotlinx.io.writeString
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-class BigMark {
+class BigMarkTest {
     @Test
     fun main() {
         // A large read-ahead limit must not cause an immediate allocation of that size.

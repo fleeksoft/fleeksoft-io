@@ -22,7 +22,7 @@
  */
 
 // Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK test/jdk/java/io/ByteArrayInputStream/Skip.java.
-// Changes recorded on 2024-10-29.
+// Changes recorded on 2024-10-29, 2026-12-29.
 
 package com.fleeksoft.io.bytearrayinputstream
 
@@ -34,7 +34,7 @@ import kotlin.test.Test
  * @bug 6720170
  * @summary check for ByteArrayInputStream.skip
  */
-class Skip {
+class SkipTest {
     @Test
     fun main() {
         val total = 1024

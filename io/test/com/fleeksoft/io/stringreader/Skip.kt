@@ -27,12 +27,12 @@ import kotlin.test.Test
  */
 
 // Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK test/jdk/java/io/StringReader/Skip.java.
-// Changes recorded on 2024-10-29.
+// Changes recorded on 2024-10-29, 2026-12-29.
 /* @test
  * @bug 4175312
  * @summary Test StringReader.skip with negative param
  */
-class Skip {
+class SkipTest {
     @Test
     fun main() {
         val `in` = StringReader("1234567")

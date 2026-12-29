@@ -22,7 +22,7 @@
  */
 
 // Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK test/jdk/java/io/BufferedReader/SkipNegative.java.
-// Changes recorded on 2024-10-29.
+// Changes recorded on 2024-10-29, 2026-12-29.
 
 package com.fleeksoft.io.bufferedreader
 
@@ -34,7 +34,7 @@ import kotlin.test.Test
    @bug 4152453
    @summary Skip must throw an exception for negative args
 */
-class SkipNegative {
+class SkipNegativeTest {
 
     @Test
     fun main() {

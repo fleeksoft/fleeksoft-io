@@ -24,7 +24,7 @@
  */
 
 // Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK java.base/java/nio/HeapByteBuffer.java.
-// Changes recorded on 2024-10-22, 2024-10-29.
+// Changes recorded on 2024-10-22, 2024-10-29, 2026-12-29.
 
 package com.fleeksoft.io
 
@@ -51,28 +51,17 @@ internal class HeapByteBuffer(
 ) {
     override fun isReadOnly(): Boolean = readOnly
 
-    override fun slice(): ByteBuffer {
-        val pos = this.position()
-        val lim = this.limit()
-        val rem = (if (pos <= lim) lim - pos else 0)
-        return HeapByteBuffer(
-            byteArray,
-            mark = -1,
-            position = 0,
-            limit = rem,
-            cap = rem,
-            offset = pos + bufferOffset
-        )
-    }
+    override fun slice(): ByteBuffer = slice(position(), remaining())
 
     override fun slice(index: Int, length: Int): ByteBuffer {
+        checkFromIndexSize(index, length, limit())
         return HeapByteBuffer(
             byteArray,
-            mark = -1,
             position = 0,
             limit = length,
             cap = length,
-            offset = index + bufferOffset
+            offset = ix(index),
+            readOnly = readOnly
         )
     }
 
@@ -134,16 +123,19 @@ internal class HeapByteBuffer(
     }
 
     override fun put(b: Byte): ByteBuffer {
+        ensureWritable()
         byteArray[ix(nextPutIndex())] = b
         return this
     }
 
     override fun put(index: Int, b: Byte): ByteBuffer {
+        ensureWritable()
         byteArray[ix(checkIndex(index))] = b
         return this
     }
 
     override fun put(src: ByteArray, off: Int, len: Int): ByteBuffer {
+        ensureWritable()
         checkFromIndexSize(off, len, src.size)
         val pos = position()
         if (len > limit() - pos) {
@@ -155,6 +147,7 @@ internal class HeapByteBuffer(
     }
 
     override fun put(index: Int, src: ByteArray, off: Int, len: Int): ByteBuffer {
+        ensureWritable()
         checkFromIndexSize(index, len, limit())
         checkFromIndexSize(off, len, src.size)
         src.copyInto(byteArray, ix(index), off, off + len)
@@ -163,6 +156,7 @@ internal class HeapByteBuffer(
 
 
     override fun compact(): ByteBuffer {
+        ensureWritable()
         val pos = position()
         val lim = limit()
         assert(pos <= lim)

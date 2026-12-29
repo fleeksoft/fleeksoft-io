@@ -5,7 +5,7 @@
  */
 
 // Adapted by Fleek Soft from Okio (OkioTest.kt, BufferedSourceJavaTest.kt).
-// Changes recorded on 2024-11-06, 2024-11-07.
+// Changes recorded on 2024-11-06, 2024-11-07, 2026-12-29.
 
 package com.fleeksoft.io.okio
 
@@ -101,18 +101,13 @@ class OkioTest {
         assertEquals(3, source.read(sink, 3))
         assertEquals("abb", sink.readUtf8(3))
 
-        // FIXME: sink read only max SEGMENT_SIZE but InputStream is not same
-        assertEquals((str.length - 3).toLong(), source.read(sink, 20000))
-        assertEquals(str.substring(3), sink.readUtf8())
-
-        /*// Source: b...bc. Sink: b...b.
+        // Read the remaining data in bounded chunks.
         assertEquals(SEGMENT_SIZE.toLong(), source.read(sink, 20000))
         assertEquals("b".repeat(SEGMENT_SIZE), sink.readUtf8())
 
         // Source: b...bc. Sink: b...bc.
         assertEquals((SEGMENT_SIZE - 1).toLong(), source.read(sink, 20000))
         assertEquals("b".repeat(SEGMENT_SIZE - 2) + "c", sink.readUtf8())
-        */
 
         // Source and sink are empty.
         assertEquals(-1, source.read(sink, 1))

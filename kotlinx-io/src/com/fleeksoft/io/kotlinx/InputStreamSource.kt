@@ -6,7 +6,7 @@
  */
 
 // Adapted by Fleek Soft from kotlinx-io (JvmCore.kt).
-// Changes recorded on 2024-10-24, 2024-11-04.
+// Changes recorded on 2024-10-24, 2024-11-04, 2026-12-29.
 
 package com.fleeksoft.io.kotlinx
 
@@ -22,21 +22,13 @@ internal class InputStreamSource(private val input: InputStream) : RawSource {
     override fun readAtMostTo(sink: Buffer, byteCount: Long): Long {
         if (byteCount == 0L) return 0L
         require(byteCount >= 0) { "byteCount ($byteCount) < 0" }
-        try {
-            var readTotal = 0L
-            UnsafeBufferOperations.writeToTail(sink, 1) { data, pos, limit ->
-                val maxToCopy = minOf(byteCount.toInt(), limit - pos)
-                readTotal = input.read(data, pos, maxToCopy).toLong()
-                if (readTotal == -1L) {
-                    0
-                } else {
-                    readTotal.toInt()
-                }
-            }
-            return readTotal
-        } catch (e: AssertionError) {
-            throw e
+        var read = 0
+        UnsafeBufferOperations.writeToTail(sink, 1) { data, pos, limit ->
+            val maxToCopy = minOf(byteCount, (limit - pos).toLong()).toInt()
+            read = input.read(data, pos, maxToCopy)
+            if (read == -1) 0 else read
         }
+        return read.toLong()
     }
 
     override fun close() = input.close()

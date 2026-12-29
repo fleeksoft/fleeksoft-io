@@ -22,7 +22,7 @@
  */
 
 // Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK test/jdk/java/io/Reader/ReadIntoZeroLengthArray.java.
-// Changes recorded on 2024-10-29.
+// Changes recorded on 2024-10-29, 2026-12-29.
 
 package com.fleeksoft.io.reader
 
@@ -40,7 +40,7 @@ import kotlin.test.assertEquals
  * @summary Ensure that zero is returned for read into zero length array
  * @run testng ReadIntoZeroLengthArray
  */
-class ReadIntoZeroLengthArray {
+class ReadIntoZeroLengthArrayTest {
 //    private var file: File? = null
 
     private var cbuf0: CharArray = CharArray(0)

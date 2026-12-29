@@ -22,7 +22,7 @@
  */
 
 // Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK test/jdk/java/io/BufferedReader/EOL.java.
-// Changes recorded on 2024-10-29.
+// Changes recorded on 2024-10-29, 2026-12-29.
 
 package com.fleeksoft.io.bufferedreader
 
@@ -34,7 +34,7 @@ import kotlin.test.Test
    @bug 4072575
    @summary Test all the EOL delimiters accepted by BufferedReader
 */
-class EOL {
+class EOLTest {
     @Test
     fun main() {
         val sr = StringReader("one\rtwo\r\nthree\nfour\r")

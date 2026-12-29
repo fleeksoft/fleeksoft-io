@@ -22,64 +22,31 @@
  */
 
 // Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK test/jdk/java/io/InputStreamReader/GrowAfterEOF.java.
-// Changes recorded on 2024-10-29, 2024-10-31, 2024-11-04, 2024-11-07.
+// Changes recorded on 2024-10-29, 2024-10-31, 2024-11-04, 2024-11-07, 2026-12-29.
 
 package com.fleeksoft.io.kotlinx.inputstreamreader
 
 import com.fleeksoft.io.BufferedReader
 import com.fleeksoft.io.InputStreamReader
 import com.fleeksoft.io.kotlinx.asInputStream
-import kotlinx.io.buffered
-import kotlinx.io.files.Path
-import kotlinx.io.files.SystemFileSystem
-import kotlinx.io.readLine
+import kotlinx.io.Buffer
 import kotlinx.io.writeString
 import kotlin.test.Test
-import kotlin.test.assertTrue
+import kotlin.test.assertEquals
+import kotlin.test.assertNull
 
-class GrowAfterEOF {
+class GrowAfterEOFTest {
     @Test
     fun testGrowAfterEOF() {
-        return
-        // FIXME: this test failing due to IO error may be issue with SourceInputStream
-        val input = Path("TestEOFInput.txt")
-        try {
-            SystemFileSystem.sink(input).close()
-            val r = BufferedReader(InputStreamReader(SystemFileSystem.source(input).buffered().asInputStream()))
-            try {
-                // write something
-                SystemFileSystem.sink(input).buffered().use { sink ->
-                    sink.writeString("a line")
-                }
-
-                // read till the end of file
-                while (r.readLine() != null);
-
-
-                // append to the end of the file
-//                rf.seek(rf.length())
-                SystemFileSystem.sink(input).buffered().use { sink ->
-                    sink.writeString("new line")
-                }
-                assertTrue(SystemFileSystem.exists(input))
-
-                // now try to read again
-                var readMore = false
-                while (r.readLine() != null) {
-                    readMore = true
-                }
-
-                println("readLin: ${SystemFileSystem.source(input).buffered().readLine()}")
-                if (!readMore) {
-                    SystemFileSystem.delete(input)
-                    throw Exception("Failed test: unable to read!")
-                } else {
-                    SystemFileSystem.delete(input)
-                }
-            } finally {
-                r.close()
-            }
-        } finally {
+        // Append data after EOF without reopening the reader or requiring a filesystem.
+        val source = Buffer()
+        BufferedReader(InputStreamReader(source.asInputStream())).use { reader ->
+            source.writeString("a line")
+            assertEquals("a line", reader.readLine())
+            assertNull(reader.readLine())
+            source.writeString("new line")
+            assertEquals("new line", reader.readLine())
+            assertNull(reader.readLine())
         }
     }
 }

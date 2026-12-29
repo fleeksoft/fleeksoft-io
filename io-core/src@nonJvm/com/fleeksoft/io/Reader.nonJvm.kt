@@ -24,7 +24,7 @@
  */
 
 // Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK java.base/java/io/Reader.java.
-// Changes recorded on 2024-10-24, 2024-10-29.
+// Changes recorded on 2024-10-24, 2024-10-29, 2026-12-29.
 
 package com.fleeksoft.io
 
@@ -101,11 +101,11 @@ actual abstract class Reader protected actual constructor() : Readable, Closeabl
     }
 
     private fun implSkip(n: Long): Long {
-        val nn = min(n.toInt(), Constants.maxSkipBufferSize)
+        val nn = min(n, Constants.maxSkipBufferSize.toLong()).toInt()
         if ((skipBuffer == null) || (skipBuffer!!.size < nn)) skipBuffer = CharArray(nn)
         var r = n
         while (r > 0) {
-            val nc = read(skipBuffer!!, 0, min(r.toDouble(), nn.toDouble()).toInt())
+            val nc = read(skipBuffer!!, 0, min(r, nn.toLong()).toInt())
             if (nc == -1) break
             r -= nc.toLong()
         }

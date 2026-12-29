@@ -22,7 +22,7 @@
  */
 
 // Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK test/jdk/java/io/CharArrayReader/ReadCharBuffer.java.
-// Changes recorded on 2024-10-29.
+// Changes recorded on 2024-10-29, 2026-12-29.
 
 package com.fleeksoft.io.chararrayreader
 
@@ -35,7 +35,7 @@ import com.fleeksoft.io.setPositionExt
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-class ReadCharBuffer {
+class ReadCharBufferTest {
     @Test
     fun main() {
         createBuffers().forEach { charBuffers ->

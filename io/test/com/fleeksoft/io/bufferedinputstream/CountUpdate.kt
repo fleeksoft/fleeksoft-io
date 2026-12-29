@@ -22,7 +22,7 @@
  */
 
 // Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK test/jdk/java/io/BufferedInputStream/CountUpdate.java.
-// Changes recorded on 2024-10-29.
+// Changes recorded on 2024-10-29, 2026-12-29.
 
 package com.fleeksoft.io.bufferedinputstream
 
@@ -37,7 +37,7 @@ import kotlin.test.Test
  * It was adapted from a test class provided in the bug report
  *
  */
-class CountUpdate {
+class CountUpdateTest {
 
     @Test
     fun main() {

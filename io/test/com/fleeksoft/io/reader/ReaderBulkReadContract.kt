@@ -22,7 +22,7 @@
  */
 
 // Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK test/jdk/java/io/Reader/ReaderBulkReadContract.java.
-// Changes recorded on 2024-10-29.
+// Changes recorded on 2024-10-29, 2026-12-29.
 
 package com.fleeksoft.io.reader
 
@@ -38,11 +38,11 @@ import kotlin.test.Test
  *
  *          for publicly exported subtypes of java.io.Reader
  */
-class ReaderBulkReadContract {
+class ReaderBulkReadContractTest {
 
     @Test
     fun main() {
-        val t = ReaderBulkReadContract()
+        val t = ReaderBulkReadContractTest()
         t.test()
     }
 

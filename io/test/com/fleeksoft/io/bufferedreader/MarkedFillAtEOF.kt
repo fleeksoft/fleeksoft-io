@@ -22,7 +22,7 @@
  */
 
 // Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK test/jdk/java/io/BufferedReader/MarkedFillAtEOF.java.
-// Changes recorded on 2024-10-29.
+// Changes recorded on 2024-10-29, 2026-12-29.
 
 package com.fleeksoft.io.bufferedreader
 
@@ -35,7 +35,7 @@ import kotlin.test.Test
    @summary Test if fill() will behave correctly at EOF
             when mark is set.
 */
-class MarkedFillAtEOF {
+class MarkedFillAtEOFTest {
     @Throws(Exception::class)
     @Test
     fun main() {

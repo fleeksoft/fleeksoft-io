@@ -22,7 +22,7 @@
  */
 
 // Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK test/jdk/java/io/BufferedReader/ReadLine.java.
-// Changes recorded on 2024-10-29.
+// Changes recorded on 2024-10-29, 2026-12-29.
 
 package com.fleeksoft.io.bufferedreader
 
@@ -37,7 +37,7 @@ import kotlin.test.Test
  *          operation that resulted in reading a line terminated by a
  *          carriage return (\r).
  */
-class ReadLine {
+class ReadLineTest {
 
     @Test
     fun main() {
@@ -55,7 +55,7 @@ class ReadLine {
         // test 1 "LF-Only\n"
         // test 2 "CR-Only\r"
         for (i in 0..2) {
-            reader = BufferedReader(ReadLine.BoundedReader(strings[i]!![0]!!), strings[i]!![0]!!.length)
+            reader = BufferedReader(BoundedReader(strings[i]!![0]!!), strings[i]!![0]!!.length)
             if (!reader.readLine().equals(strings[i]!![1])) throw RuntimeException("Read incorrect text")
         }
 
@@ -84,7 +84,7 @@ class ReadLine {
         // 1.  For lines ending with CR/LF only.
 
         // uses "CR/LF line\r\nMore data"
-        reader = BufferedReader(ReadLine.BoundedReader(strings[3]!![0]!!), strings[3]!![0]!!.length)
+        reader = BufferedReader(BoundedReader(strings[3]!![0]!!), strings[3]!![0]!!.length)
         reader.readLine()
         if (reader.read().toChar() != 'M') {
             throw RuntimeException("Read() failed")
@@ -95,7 +95,7 @@ class ReadLine {
         // read of a CR/LF terminated line behaves correctly.
 
         // uses "CR/LF line\r\nMore data"
-        reader = BufferedReader(ReadLine.BoundedReader(strings[3]!![0]!!), strings[3]!![0]!!.length)
+        reader = BufferedReader(BoundedReader(strings[3]!![0]!!), strings[3]!![0]!!.length)
         reader.readLine()
 
         val buf = CharArray(9)

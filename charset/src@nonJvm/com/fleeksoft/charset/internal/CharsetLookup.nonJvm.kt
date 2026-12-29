@@ -24,7 +24,7 @@
  */
 
 // Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK java.base/java/nio/charset/Charset.java.
-// Changes recorded on 2024-10-23, 2024-11-20.
+// Changes recorded on 2024-10-23, 2024-11-20, 2026-12-29.
 
 @file:OptIn(InternalCharsetApi::class)
 
@@ -34,13 +34,16 @@ import com.fleeksoft.charset.Charset
 import com.fleeksoft.charset.Charsets
 import com.fleeksoft.charset.annotation.InternalCharsetApi
 import com.fleeksoft.charset.spi.CharsetProviderRegistry
+import kotlin.concurrent.Volatile
 
 internal actual object CharsetLookup {
     private val standardProvider = StandardCharsetsProvider()
 
-    private var cache1: ArrayList<Any> = arrayListOf() // level 1 cache
-    private var cache2: ArrayList<Any> = arrayListOf() // level 2 cache
+    // As in Charset.lookup, match and return from a single, safely published snapshot.
+    private class Entry(val name: String, val charset: Charset)
 
+    @Volatile private var cache1: Entry? = null
+    @Volatile private var cache2: Entry? = null
 
     actual fun forName(charsetName: String): Charset {
         return lookup(Charsets.normalizeCharsetName(charsetName)) ?: throw Exception("Unknown charset: $charsetName")
@@ -50,11 +53,12 @@ internal actual object CharsetLookup {
 
     private fun cache(charsetName: String, cs: Charset) {
         cache2 = cache1
-        cache1 = arrayListOf(charsetName, cs)
+        cache1 = Entry(charsetName, cs)
     }
 
     private fun lookup(charsetName: String): Charset? {
-        if (cache1.isNotEmpty() && charsetName == cache1[0]) return cache1[1] as Charset
+        val entry = cache1
+        if (entry != null && entry.name == charsetName) return entry.charset
         // We expect most programs to use one Charset repeatedly.
         // We convey a hint to this effect to the VM by putting the
         // level 1 cache miss code in a separate method.
@@ -62,11 +66,11 @@ internal actual object CharsetLookup {
     }
 
     private fun lookup2(charsetName: String): Charset? {
-        if (cache2.isNotEmpty() && charsetName == cache2[0]) {
-            val a = cache2
+        val entry = cache2
+        if (entry != null && entry.name == charsetName) {
             cache2 = cache1
-            cache1 = a
-            return a[1] as Charset
+            cache1 = entry
+            return entry.charset
         }
         var cs: Charset? = null
         val stdKey = CharsetNameMapping.standardCharsetMapKeys[charsetName]

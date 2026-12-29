@@ -22,7 +22,7 @@
  */
 
 // Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK test/jdk/java/io/Reader/ReadIntoReadOnlyBuffer.java.
-// Changes recorded on 2024-10-29.
+// Changes recorded on 2024-10-29, 2026-12-29.
 
 package com.fleeksoft.io.reader
 
@@ -37,7 +37,7 @@ import kotlin.test.Test
  *          does not advance the Reader position
  * @run main ReadIntoReadOnlyBuffer
  */
-class ReadIntoReadOnlyBuffer {
+class ReadIntoReadOnlyBufferTest {
 
     @Test
     fun main() {

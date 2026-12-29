@@ -6,12 +6,11 @@
  */
 
 // Adapted by Fleek Soft from kotlinx-io (SourcesJvm.kt).
-// Changes recorded on 2024-10-19, 2024-10-24, 2024-10-29, 2024-11-04, 2024-11-06, 2024-11-22.
+// Changes recorded on 2024-10-19, 2024-10-24, 2024-10-29, 2024-11-04, 2024-11-06, 2024-11-22, 2026-12-29.
 
 package com.fleeksoft.io.kotlinx
 
 import com.fleeksoft.io.ByteBuffer
-import com.fleeksoft.io.Constants
 import com.fleeksoft.io.InputStream
 import kotlinx.io.InternalIoApi
 import kotlinx.io.RawSource
@@ -33,10 +32,7 @@ public fun InputStream.asSource(): RawSource = InputStreamSource(this)
  */
 @OptIn(InternalIoApi::class)
 public fun Source.readAtMostTo(sink: ByteBuffer): Int {
-    if (buffer.size == 0L) {
-        request(Constants.SEGMENT_SIZE)
-        if (buffer.size == 0L) return -1
-    }
-
+    if (!sink.hasRemaining()) return 0
+    if (buffer.size == 0L && !request(1)) return -1
     return buffer.readAtMostTo(sink)
 }

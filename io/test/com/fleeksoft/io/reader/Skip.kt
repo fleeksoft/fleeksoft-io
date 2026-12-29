@@ -22,7 +22,7 @@
  */
 
 // Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK test/jdk/java/io/Reader/Skip.java.
-// Changes recorded on 2024-10-29.
+// Changes recorded on 2024-10-29, 2026-12-29.
 
 package com.fleeksoft.io.reader
 
@@ -32,7 +32,7 @@ import com.fleeksoft.io.StringReader
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-class Skip {
+class SkipTest {
 
     val readersArray: Array<Array<Reader>>
         get() = arrayOf(

@@ -24,7 +24,7 @@
  */
 
 // Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK java.base/java/nio/CharBuffer.java.
-// Changes recorded on 2024-10-22, 2024-10-23, 2024-10-29.
+// Changes recorded on 2024-10-22, 2024-10-23, 2024-10-29, 2026-12-29.
 
 package com.fleeksoft.io
 
@@ -35,12 +35,12 @@ import com.fleeksoft.io.internal.assert
 import com.fleeksoft.lang.Character
 
 actual abstract class CharBuffer(
-    protected val charArray: CharArray,
+    charArray: CharArray?,
     position: Int,
     offset: Int,
     limit: Int,
     mark: Int = -1,
-    cap: Int = charArray.size,
+    cap: Int = charArray?.size ?: 0,
     protected val readOnly: Boolean = false
 ) : Buffer(
     bufferPosition = position,
@@ -48,6 +48,9 @@ actual abstract class CharBuffer(
     cap = cap,
     bufferMark = mark
 ), Comparable<CharBuffer>, Appendable, Readable {
+    private val backingArray = charArray
+    protected val charArray: CharArray
+        get() = backingArray ?: throw UnsupportedOperationException()
     protected var bufferOffset: Int = offset
     abstract override fun slice(): CharBuffer
     abstract override fun slice(index: Int, length: Int): CharBuffer
@@ -162,6 +165,7 @@ actual abstract class CharBuffer(
     }
 
     actual open fun put(src: CharBuffer): CharBuffer {
+        require(src !== this) { "The source buffer is this buffer" }
         if (isReadOnly()) {
             throw ReadOnlyBufferException()
         }
@@ -197,14 +201,9 @@ actual abstract class CharBuffer(
     }
 
 
-    private fun putBuffer(pos: Int, src: CharBuffer, srcPos: Int, n: Int): CharBuffer {
-        val posMax = pos + n
-        for (i in pos until posMax) {
-            val j = srcPos + (i - pos)
-            put(i, src.get(j))
-        }
-
-        return this
+    private fun putBuffer(pos: Int, src: CharBuffer, srcPos: Int, n: Int) {
+        // Heap sources use overlap-safe copyInto. Sequence views read by index.
+        src.get(srcPos, charArray, bufferOffset + pos, n)
     }
 
     actual fun put(src: String): CharBuffer {
@@ -224,14 +223,16 @@ actual abstract class CharBuffer(
     }
 
     actual final override fun array(): CharArray {
+        if (backingArray == null) throw UnsupportedOperationException()
         if (readOnly)
             throw ReadOnlyBufferException()
         return charArray
     }
 
-    actual final override fun hasArray(): Boolean = true
+    actual final override fun hasArray(): Boolean = backingArray != null && !isReadOnly()
 
     actual final override fun arrayOffset(): Int {
+        if (backingArray == null) throw UnsupportedOperationException()
         if (readOnly)
             throw ReadOnlyBufferException()
         return bufferOffset

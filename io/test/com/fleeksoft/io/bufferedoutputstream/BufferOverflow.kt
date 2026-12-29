@@ -5,7 +5,7 @@ import com.fleeksoft.io.ByteArrayOutputStream
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-class BufferOverflow {
+class BufferOverflowTest {
 
     @Test
     fun main() {

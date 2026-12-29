@@ -22,76 +22,26 @@
  */
 
 // Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK test/jdk/java/io/InputStream/ReadParams.java.
-// Changes recorded on 2024-10-29, 2024-11-04, 2024-11-07, 2024-12-27, 2025-02-14, 2026-02-28.
+// Changes recorded on 2024-10-29, 2024-11-04, 2024-11-07, 2024-12-27, 2025-02-14, 2026-02-28, 2026-12-29.
 
 package com.fleeksoft.io.kotlinx.inputstream
 
-import com.fleeksoft.charset.Platform
-import com.fleeksoft.charset.isJsOrWasmJs
 import com.fleeksoft.io.BufferedInputStream
 import com.fleeksoft.io.ByteArrayInputStream
 import com.fleeksoft.io.InputStream
 import com.fleeksoft.io.kotlinx.asInputStream
 import com.fleeksoft.io.exception.OutOfMemoryError
-import kotlinx.io.buffered
-import kotlinx.io.files.Path
-import kotlinx.io.files.SystemFileSystem
-import kotlin.test.AfterTest
-import kotlin.test.BeforeTest
+import kotlinx.io.Buffer
 import kotlin.test.Test
 
-class ReadParamsInputStream {
-    val fn by lazy { Path("x.ReadBounds") }
-
-    @BeforeTest
-    fun init() {
-        if (Platform.isJsOrWasmJs()) {
-//            file read / write issue
-            return
-        }
-        /* initialise stuff */
-        SystemFileSystem.sink(fn).buffered().use { sink ->
-            for (i in 0..31) {
-                sink.writeInt(i)
-            }
-        }
-    }
-
-    @AfterTest
-    fun cleanup() {
-        if (Platform.isJsOrWasmJs()) {
-//            file read/write issue
-            return
-        }
-        /* cleanup */
-        SystemFileSystem.delete(fn)
-    }
-
+class ReadParamsInputStreamTest {
     @Test
     fun main() {
-        if (Platform.isJsOrWasmJs()) {
-//            file read/write issue
-            return
-        }
-        val b = ByteArray(64)
-        for (i in 0..63) {
-            b[i] = 1
-        }
-
-
-        /* test all input streams */
-        val fis = SystemFileSystem.source(fn).buffered().asInputStream()
-        doTest(fis)
-        fis.close()
-
-        val bis =
-            BufferedInputStream(MyInputStream(1024))
-        doTest(bis)
-        bis.close()
-
-        val bais = ByteArrayInputStream(b)
-        doTest(bais)
-        bais.close()
+        val source = Buffer()
+        for (i in 0..31) source.writeInt(i)
+        source.asInputStream().use { doTest(it) }
+        BufferedInputStream(MyInputStream(1024)).use { doTest(it) }
+        ByteArrayInputStream(ByteArray(64) { 1 }).use { doTest(it) }
     }
 
     /* check for correct handling of different values of off and len */

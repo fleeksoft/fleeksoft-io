@@ -22,7 +22,7 @@
  */
 
 // Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK test/jdk/java/io/BufferedInputStream/CloseStream.java.
-// Changes recorded on 2024-10-29.
+// Changes recorded on 2024-10-29, 2026-12-29.
 
 package com.fleeksoft.io.bufferedinputstream
 
@@ -31,7 +31,7 @@ import com.fleeksoft.io.InputStream
 import com.fleeksoft.io.exception.IOException
 import kotlin.test.Test
 
-class CloseStream {
+class CloseStreamTest {
 
     @Test
     fun main() {

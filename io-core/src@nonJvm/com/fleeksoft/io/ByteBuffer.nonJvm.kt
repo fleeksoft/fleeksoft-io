@@ -24,7 +24,7 @@
  */
 
 // Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK java.base/java/nio/ByteBuffer.java.
-// Changes recorded on 2024-10-22, 2024-10-23, 2024-10-29, 2026-02-04.
+// Changes recorded on 2024-10-22, 2024-10-23, 2024-10-29, 2026-02-04, 2026-12-29.
 
 package com.fleeksoft.io
 
@@ -134,9 +134,8 @@ actual abstract class ByteBuffer(
     }
 
     actual fun put(src: ByteBuffer): ByteBuffer {
-        if (isReadOnly()) {
-            throw ReadOnlyBufferException()
-        }
+        ensureWritable()
+        require(src !== this) { "The source buffer is this buffer" }
 
         val srcPos = src.position()
         val srcLim = src.limit()
@@ -158,10 +157,9 @@ actual abstract class ByteBuffer(
     }
 
     actual fun put(index: Int, src: ByteBuffer, off: Int, len: Int): ByteBuffer {
+        ensureWritable()
         checkFromIndexSize(index, len, limit())
         checkFromIndexSize(off, len, src.limit())
-        if (isReadOnly())
-            throw ReadOnlyBufferException()
 
         putBuffer(index, src, off, len)
 
@@ -169,17 +167,15 @@ actual abstract class ByteBuffer(
     }
 
     fun copyInto(dst: ByteBuffer, destOffset: Int = 0, srcPos: Int = 0, length: Int): ByteBuffer {
-        byteArray.copyInto(
-            destination = dst.byteArray,
-            destinationOffset = destOffset,
-            startIndex = srcPos,
-            endIndex = srcPos + length
-        )
+        dst.ensureWritable()
+        checkFromIndexSize(srcPos, length, limit())
+        checkFromIndexSize(destOffset, length, dst.limit())
+        byteArray.copyInto(dst.byteArray, dst.ix(destOffset), ix(srcPos), ix(srcPos + length))
         return this
     }
 
     private fun putBuffer(pos: Int, src: ByteBuffer, srcPos: Int, srcRem: Int): ByteBuffer {
-        return src.copyInto(this, destOffset = ix(pos), srcPos, srcRem)
+        return src.copyInto(this, pos, srcPos, srcRem)
     }
 
     protected fun ix(i: Int): Int {
@@ -194,7 +190,7 @@ actual abstract class ByteBuffer(
         return byteArray
     }
 
-    actual final override fun hasArray(): Boolean = true
+    actual final override fun hasArray(): Boolean = !isReadOnly()
 
     actual final override fun arrayOffset(): Int {
         if (isReadOnly())

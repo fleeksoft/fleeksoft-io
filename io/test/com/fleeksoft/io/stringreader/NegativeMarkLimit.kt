@@ -22,7 +22,7 @@
  */
 
 // Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK test/jdk/java/io/StringReader/NegativeMarkLimit.java.
-// Changes recorded on 2024-10-29.
+// Changes recorded on 2024-10-29, 2026-12-29.
 
 package com.fleeksoft.io.stringreader
 
@@ -33,7 +33,7 @@ import kotlin.test.Test
    @bug 4153020
    @summary Negative marklimit value should throw an exception
    */
-class NegativeMarkLimit {
+class NegativeMarkLimitTest {
     @Test
     fun main() {
         val `in`: StringReader = StringReader("aaaaaaaaaaaaaaa")

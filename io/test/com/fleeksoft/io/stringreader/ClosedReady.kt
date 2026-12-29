@@ -28,7 +28,7 @@ import kotlin.test.Test
  */
 
 // Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK test/jdk/java/io/StringReader/ClosedReady.java.
-// Changes recorded on 2024-10-29.
+// Changes recorded on 2024-10-29, 2026-12-29.
 /* @test
    @bug 4090254
    @summary Test StringReader ready method*/
@@ -36,7 +36,7 @@ import kotlin.test.Test
  * This class tests to see if StringReader generates
  * an exception if ready is called on closed stream
  */
-class ClosedReady {
+class ClosedReadyTest {
     @Test
     fun main() {
         val `in`: StringReader = StringReader("aaaaaaaaaaaaaaa")

@@ -22,7 +22,7 @@
  */
 
 // Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK test/jdk/java/io/BufferedInputStream/Fill.java.
-// Changes recorded on 2024-10-29.
+// Changes recorded on 2024-10-29, 2026-12-29.
 
 package com.fleeksoft.io.bufferedinputstream
 
@@ -30,7 +30,7 @@ import com.fleeksoft.io.BufferedInputStream
 import com.fleeksoft.io.InputStream
 import kotlin.test.Test
 
-class Fill {
+class FillTest {
 
     @Test
     fun main() {

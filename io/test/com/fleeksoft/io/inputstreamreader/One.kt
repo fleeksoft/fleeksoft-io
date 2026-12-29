@@ -22,7 +22,7 @@
  */
 
 // Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK test/jdk/java/io/InputStreamReader/One.java.
-// Changes recorded on 2024-10-29.
+// Changes recorded on 2024-10-29, 2026-12-29.
 
 package com.fleeksoft.io.inputstreamreader
 
@@ -33,7 +33,7 @@ import com.fleeksoft.io.InputStreamReader
    @bug 4401798
    @summary Check that single-character reads work properly
  */
-class One {
+class OneTest {
     @kotlin.test.Test
     fun testOne() {
         test("x")

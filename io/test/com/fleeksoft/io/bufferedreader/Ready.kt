@@ -22,7 +22,7 @@
  */
 
 // Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK test/jdk/java/io/BufferedReader/Ready.java.
-// Changes recorded on 2024-10-29.
+// Changes recorded on 2024-10-29, 2026-12-29.
 
 package com.fleeksoft.io.bufferedreader
 
@@ -30,7 +30,7 @@ import com.fleeksoft.io.BufferedReader
 import com.fleeksoft.io.Reader
 import kotlin.test.Test
 
-class Ready {
+class ReadyTest {
 
     @Test
     fun main() {
@@ -52,7 +52,7 @@ class Ready {
 
         for (i in strings.indices) {
             reader = BufferedReader(
-                Ready.BoundedReader(strings[i]!!),
+                BoundedReader(strings[i]!!),
                 bufsizes[i]
             )
             while (reader.ready()) {

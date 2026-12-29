@@ -24,7 +24,7 @@
  */
 
 // Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK java.base/java/nio/HeapCharBuffer.java.
-// Changes recorded on 2024-10-22, 2024-10-29.
+// Changes recorded on 2024-10-22, 2024-10-29, 2026-12-29.
 
 package com.fleeksoft.io
 
@@ -51,28 +51,17 @@ internal class HeapCharBuffer(
 ) {
     override fun isReadOnly(): Boolean = readOnly
 
-    override fun slice(): CharBuffer {
-        val pos = this.position()
-        val lim = this.limit()
-        val rem = (if (pos <= lim) lim - pos else 0)
-        return HeapCharBuffer(
-            charArray,
-            mark = -1,
-            position = 0,
-            limit = rem,
-            cap = rem,
-            offset = pos + bufferOffset
-        )
-    }
+    override fun slice(): CharBuffer = slice(position(), remaining())
 
     override fun slice(index: Int, length: Int): CharBuffer {
+        checkFromIndexSize(index, length, limit())
         return HeapCharBuffer(
             charArray,
-            mark = -1,
             position = 0,
             limit = length,
             cap = length,
-            offset = index + bufferOffset
+            offset = ix(index),
+            readOnly = readOnly
         )
     }
 
@@ -134,16 +123,19 @@ internal class HeapCharBuffer(
     }
 
     override fun put(c: Char): CharBuffer {
+        ensureWritable()
         charArray[ix(nextPutIndex())] = c
         return this
     }
 
     override fun put(index: Int, c: Char): CharBuffer {
+        ensureWritable()
         charArray[ix(checkIndex(index))] = c
         return this
     }
 
     override fun put(src: CharArray, off: Int, len: Int): CharBuffer {
+        ensureWritable()
         checkFromIndexSize(off, len, src.size)
         val pos = position()
         if (len > limit() - pos) {
@@ -155,6 +147,7 @@ internal class HeapCharBuffer(
     }
 
     override fun put(index: Int, src: CharArray, off: Int, len: Int): CharBuffer {
+        ensureWritable()
         checkFromIndexSize(index, len, limit())
         checkFromIndexSize(off, len, src.size)
         src.copyInto(charArray, ix(index), off, off + len)
@@ -162,19 +155,32 @@ internal class HeapCharBuffer(
     }
 
 
+    // HeapCharBufferR rejects writes even before checking the source and range.
+    override fun put(src: CharBuffer): CharBuffer {
+        ensureWritable()
+        return super.put(src)
+    }
+
+    override fun put(index: Int, src: CharBuffer, off: Int, len: Int): CharBuffer {
+        ensureWritable()
+        return super.put(index, src, off, len)
+    }
+
     override fun put(src: String, start: Int, end: Int): CharBuffer {
+        ensureWritable()
         val length = end - start
         checkFromIndexSize(start, length, src.length)
         val pos = position()
         val lim = limit()
         val rem = if (pos <= lim) lim - pos else 0
         if (length > rem) throw BufferOverflowException()
-        src.toCharArray().copyInto(charArray, ix(pos), start, end)
+        src.toCharArray(charArray, ix(pos), start, end)
         position(pos + length)
         return this
     }
 
     override fun compact(): CharBuffer {
+        ensureWritable()
         val pos = position()
         val lim = limit()
         assert(pos <= lim)
@@ -188,7 +194,7 @@ internal class HeapCharBuffer(
     }
 
     override fun toString(start: Int, end: Int): String {
-        return charArray.concatToString(position(), limit())
+        return charArray.concatToString(ix(start), ix(end))
     }
 
 }

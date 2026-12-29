@@ -22,7 +22,7 @@
  */
 
 // Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK test/jdk/java/io/BufferedInputStream/ReadAfterClose.java.
-// Changes recorded on 2024-10-29.
+// Changes recorded on 2024-10-29, 2026-12-29.
 
 import com.fleeksoft.io.BufferedInputStream
 import com.fleeksoft.io.ByteArrayInputStream
@@ -30,7 +30,7 @@ import com.fleeksoft.io.InputStream
 import com.fleeksoft.io.exception.IOException
 import kotlin.test.Test
 
-class ReadAfterClose {
+class ReadAfterCloseTest {
     fun testRead(`in`: InputStream) {
         `in`.close()
         val buf = ByteArray(2)

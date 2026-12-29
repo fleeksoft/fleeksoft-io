@@ -102,6 +102,7 @@ Copyright (c) 2000, 2021, Oracle and/or its affiliates. All rights reserved.
   charset/src@nonJvm/com/fleeksoft/charset/cs/US_ASCII.kt
   charset/src@nonJvm/com/fleeksoft/charset/cs/iso/ISO_8859_1.kt
   charset/src@nonJvm/com/fleeksoft/charset/cs/utf/UTF_8.kt
+  io-core/src@nonJvm/com/fleeksoft/io/StringCharBuffer.kt
 
 Copyright (c) 2000, 2022, Oracle and/or its affiliates. All rights reserved.
   charset/src@nonJvm/com/fleeksoft/charset/internal/JLA.kt

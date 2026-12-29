@@ -24,7 +24,7 @@
  */
 
 // Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK java.base/sun/nio/cs/StreamDecoder.java.
-// Changes recorded on 2024-10-19, 2024-10-24, 2024-10-29.
+// Changes recorded on 2024-10-19, 2024-10-24, 2024-10-29, 2026-12-29.
 
 package com.fleeksoft.io
 
@@ -256,7 +256,7 @@ class StreamDecoder : Reader {
     }
 
     private fun implReady(): Boolean {
-        return !bb.hasRemaining() || inReady()
+        return bb.hasRemaining() || inReady()
     }
 
     override fun close() {

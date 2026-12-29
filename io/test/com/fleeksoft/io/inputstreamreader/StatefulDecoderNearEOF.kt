@@ -22,7 +22,7 @@
  */
 
 // Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK test/jdk/java/io/InputStreamReader/StatefulDecoderNearEOF.java.
-// Changes recorded on 2024-10-29, 2024-10-31.
+// Changes recorded on 2024-10-29, 2024-10-31, 2026-12-29.
 
 package com.fleeksoft.io.inputstreamreader
 
@@ -38,7 +38,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 
-class StatefulDecoderNearEOF {
+class StatefulDecoderNearEOFTest {
     @Test
     fun testStateFulDecoderNearEOF() {
         inputs().forEach {

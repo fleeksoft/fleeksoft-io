@@ -24,12 +24,14 @@
  */
 
 // Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK java.base/java/nio/Buffer.java.
-// Changes recorded on 2024-10-22, 2024-10-23, 2024-10-29, 2024-11-14.
+// Changes recorded on 2024-10-22, 2024-10-23, 2024-10-29, 2024-11-14, 2026-12-29.
 
 package com.fleeksoft.io
 
 import com.fleeksoft.io.exception.BufferOverflowException
 import com.fleeksoft.io.exception.BufferUnderflowException
+import com.fleeksoft.io.exception.ReadOnlyBufferException
+import com.fleeksoft.io.internal.ObjHelper
 
 actual abstract class Buffer(
     protected var bufferPosition: Int = 0,
@@ -39,6 +41,7 @@ actual abstract class Buffer(
 ) {
 
     init {
+        require(bufferLimit in 0..cap && bufferPosition in 0..bufferLimit)
         if (bufferMark >= 0 && bufferMark > bufferPosition) {
             throw IllegalArgumentException("mark > position: ($bufferMark > $bufferPosition)")
         }
@@ -53,7 +56,7 @@ actual abstract class Buffer(
     actual fun limit(): Int = bufferLimit
     open fun limit(newLimit: Int): Buffer {
         if (newLimit > cap || newLimit < 0) {
-            throw Exception("Invalid newLimit: $newLimit")
+            throw IllegalArgumentException("Invalid newLimit: $newLimit")
         }
         bufferLimit = newLimit
         if (bufferPosition > newLimit) bufferPosition = newLimit
@@ -65,6 +68,7 @@ actual abstract class Buffer(
 
     actual fun position(): Int = bufferPosition
     open fun position(pos: Int): Buffer {
+        require(pos in 0..bufferLimit) { "Invalid position: $pos" }
         if (bufferMark > pos) bufferMark = -1
         bufferPosition = pos
         return this
@@ -114,6 +118,10 @@ actual abstract class Buffer(
     abstract fun slice(index: Int, length: Int): Buffer
     abstract fun duplicate(): Buffer
 
+    protected fun ensureWritable() {
+        if (isReadOnly()) throw ReadOnlyBufferException()
+    }
+
     protected fun nextPutIndex(): Int {
         val p = bufferPosition
         if (p >= bufferLimit) throw BufferOverflowException()
@@ -129,7 +137,7 @@ actual abstract class Buffer(
     }
 
     protected fun checkIndex(index: Int): Int {
-        if (index < 0 || index >= bufferLimit) throw Exception("Invalid index: $index")
+        if (index < 0 || index >= bufferLimit) throw IndexOutOfBoundsException("Invalid index: $index")
         return index
     }
 
@@ -143,10 +151,7 @@ actual abstract class Buffer(
 
 
     protected fun checkFromIndexSize(fromIndex: Int, size: Int, destSize: Int): Int {
-        if ((destSize or fromIndex or size) < 0 || size > destSize - fromIndex) {
-            throw BufferUnderflowException()
-        }
-
+        ObjHelper.checkFromIndexSize(fromIndex, size, destSize)
         return fromIndex
     }
 

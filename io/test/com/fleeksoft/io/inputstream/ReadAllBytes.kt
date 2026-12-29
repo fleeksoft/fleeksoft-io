@@ -22,7 +22,7 @@
  */
 
 // Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK test/jdk/java/io/InputStream/ReadAllBytes.java.
-// Changes recorded on 2024-10-29.
+// Changes recorded on 2024-10-29, 2026-12-29.
 
 package com.fleeksoft.io.inputstream
 
@@ -41,7 +41,7 @@ import kotlin.test.Test
 * @summary Basic test for InputStream.readAllBytes
 * @key randomness
 */
-class ReadAllBytes {
+class ReadAllBytesTest {
     companion object {
         private val generator: Random = Random
     }

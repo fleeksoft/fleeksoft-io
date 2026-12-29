@@ -22,7 +22,7 @@
  */
 
 // Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK test/jdk/java/io/BufferedInputStream/ReadZeroBytes.java.
-// Changes recorded on 2024-10-29.
+// Changes recorded on 2024-10-29, 2026-12-29.
 
 import com.fleeksoft.io.BufferedInputStream
 import com.fleeksoft.io.InputStream
@@ -33,7 +33,7 @@ import kotlin.test.Test
  * invokes the read method or not. Invoking read could block which is
  * incompatible behavior for zero length array.
  */
-class ReadZeroBytes {
+class ReadZeroBytesTest {
     @Test
     fun main() {
         val `in` = BufferedInputStream(ThrowingInputStream())

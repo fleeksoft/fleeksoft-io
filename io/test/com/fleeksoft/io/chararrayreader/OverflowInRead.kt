@@ -22,14 +22,14 @@
  */
 
 // Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK test/jdk/java/io/CharArrayReader/OverflowInRead.java.
-// Changes recorded on 2024-10-29.
+// Changes recorded on 2024-10-29, 2026-12-29.
 
 package com.fleeksoft.io.chararrayreader
 
 import com.fleeksoft.io.CharArrayReader
 import kotlin.test.Test
 
-class OverflowInRead {
+class OverflowInReadTest {
     @Test
     fun main() {
         val a = "_123456789_123456789_123456789_123456789".toCharArray() // a.length > 33

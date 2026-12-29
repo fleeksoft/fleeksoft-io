@@ -22,7 +22,7 @@
  */
 
 // Adapted by Fleek Soft for Kotlin Multiplatform from OpenJDK test/jdk/java/io/InputStreamReader/ReadOffset.java.
-// Changes recorded on 2024-10-29.
+// Changes recorded on 2024-10-29, 2026-12-29.
 
 package com.fleeksoft.io.inputstreamreader
 
@@ -37,7 +37,7 @@ import kotlin.test.Test
  * @bug 4399447
  * @summary Ensure that read offsets work properly
  */
-class ReadOffset {
+class ReadOffsetTest {
     @Test
     fun testReadOffset() {
         val `is`: InputStream = ByteArrayInputStream("foo bar".toByteArray(Charsets.forName("US-ASCII")))
