@@ -14,7 +14,7 @@ settings:
     minSdk: 21
   publishing:
     enabled: true
-    version: 0.0.8
+    version: 0.0.9
     group: com.fleeksoft.io
     publishSources: true
     signArtifacts: true
