@@ -27,11 +27,10 @@ SOFTWARE.
 
 package com.fleeksoft.net
 
-import kotlin.test.Ignore
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 
-@Ignore
 class UrlResolveTest {
     @Test
     fun resolvesRelativeUrls() {
@@ -79,7 +78,10 @@ class UrlResolveTest {
     }
 
     @Test
-    fun allowsSpaceInUrl() {
-        assertEquals("https://example.com/foo bar/", URIResolver.resolve("https://example.com/example/", "../foo bar/"))
+    fun requiresEscapedSpacesInUrl() {
+        val base = "https://example.com/example/"
+        assertFailsWith<IllegalArgumentException> { URI(base).resolve("../foo bar/") }
+        assertEquals("", URIResolver.resolve(base, "../foo bar/"))
+        assertEquals("https://example.com/foo%20bar/", URIResolver.resolve(base, "../foo%20bar/"))
     }
 }
